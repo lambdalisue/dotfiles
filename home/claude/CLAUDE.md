@@ -18,7 +18,7 @@ The `ai-memory` skill maintains this file; follow it in every task.
 
 ## Codebase Investigation
 
-- When investigating an external Git-managed codebase, clone it to `/tmp` and explore local files using Grep/Glob/Read tools
+- When investigating an external Git-managed codebase, clone it under `$TMPDIR` (the Bash sandbox cannot write to `/tmp` itself) and explore local files using Grep/Glob/Read tools
 - Do NOT rely on WebFetch or GitHub API for code exploration — always prefer local clone
 
 ## Language Convention for Code Output
