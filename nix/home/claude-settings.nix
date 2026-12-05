@@ -43,50 +43,8 @@
       "${homeDirectory}/Library/pnpm"
       "${homeDirectory}/.cache/gh"
       "${homeDirectory}/.cache/cclens"
-    ]
-    # A session opened in a jj workspace (.claude/worktrees/<name>) has only
-    # that workspace as ".", but every jj command takes
-    # <repo>/.jj/repo/git_import_export.lock. allowWrite accepts neither globs
-    # nor cwd-relative paths, so each repository is named.
-    ++ map (repo: "${homeDirectory}/ghq/github.com/${repo}/.jj/repo") [
-      "adroit-app/Adroit"
-      "adroit-app/adroit-client-core"
-      "adroit-app/adroit-desktop-client"
-      "arto-app/Arto"
-      "arto-app/arto-app.github.io"
-      "arto-app/arto-markdown"
-      "arto-app/arto-web"
-      "arto-app/homebrew-tap"
-      "calendrop-app/Calendrop"
-      "calendrop-app/calendrop-brand"
-      "felis-terminal/felis"
-      "fixpoint/knowtus"
-      "kanaemi-app/kanaemi"
-      "kanaemi-app/kanaemi-app.github.io"
-      "kanaemi-app/kanaemi-dict"
-      "kanaemi-app/vim-kanaemi"
-      "lambdalisue/cattery"
-      "lambdalisue/cclens"
-      "lambdalisue/domainslate"
-      "lambdalisue/dotfiles"
-      "lambdalisue/famulen"
-      "lambdalisue/kuchiyose"
-      "lambdalisue/nix-github-release"
-      "lambdalisue/nvim-aibo"
-      "lambdalisue/rs-metrics-process"
-      "lambdalisue/vim-guise"
-      "lambdalisue/vim-jin"
-      "lambdalisue/vim-lese"
-      "lambdalisue/vitro"
-      "lambdalisue/zenn-articles"
-      "probitas-test/claude-plugins"
-      "probitas-test/echo-servers"
-      "probitas-test/probitas"
-      "probitas-test/probitas-packages"
-      "probitas-test/probitas-test.github.io"
-      "probitas-test/trap-servers"
-      "unofficial-national-economy/service"
-      "vim-fall/fall.vim"
+      # The jj store of the workspace a session works in is added at runtime by
+      # hooks/allow-jj-store.sh.
     ];
     # A multi-user install builds through the daemon, so nix needs its socket.
     network.allowUnixSockets = [ "/nix/var/nix/daemon-socket/socket" ];
@@ -109,6 +67,29 @@
     enableWeakerNetworkIsolation = true;
   };
   hooks = {
+    SessionStart = [
+      {
+        hooks = [
+          {
+            type = "command";
+            command = "~/.claude/hooks/allow-jj-store.sh";
+            timeout = 5;
+          }
+        ];
+      }
+    ];
+    PostToolUse = [
+      {
+        matcher = "EnterWorktree";
+        hooks = [
+          {
+            type = "command";
+            command = "~/.claude/hooks/allow-jj-store.sh";
+            timeout = 5;
+          }
+        ];
+      }
+    ];
     PreToolUse = [
       {
         matcher = "Write";
