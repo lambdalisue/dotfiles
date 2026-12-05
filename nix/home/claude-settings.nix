@@ -26,20 +26,84 @@
     enabled = true;
     # It talks to the user's own machine over the tailnet, which the sandbox's
     # proxy refuses, and writes ~/notebook.
-    excludedCommands = [ "~/.agents/skills/ai-memory/notebook.ts *" ];
-    # nix evaluates flakes through a SQLite cache under ~/.cache/nix; read-only
-    # there, every `nix develop` fails with "attempt to write a readonly
-    # database".
+    excludedCommands = [
+      "~/.agents/skills/ai-memory/notebook.ts *"
+      # vitro starts and drives VMs through its own lock and state under
+      # ~/.local/state/vitro; the commands it runs stay isolated in the guest.
+      "vitro *"
+    ];
     filesystem.allowWrite = [
+      # nix evaluates flakes through a SQLite cache under ~/.cache/nix; read-only
+      # there, every `nix develop` fails with "attempt to write a readonly
+      # database".
       "${homeDirectory}/.cache/nix"
       # notes.ts creates notes in the notebook.
       "${homeDirectory}/notebook"
+      # pnpm takes its store operation lock under ~/Library/pnpm/store.
+      "${homeDirectory}/Library/pnpm"
+      "${homeDirectory}/.cache/gh"
+      "${homeDirectory}/.cache/cclens"
+    ]
+    # A session opened in a jj workspace (.claude/worktrees/<name>) has only
+    # that workspace as ".", but every jj command takes
+    # <repo>/.jj/repo/git_import_export.lock. allowWrite accepts neither globs
+    # nor cwd-relative paths, so each repository is named.
+    ++ map (repo: "${homeDirectory}/ghq/github.com/${repo}/.jj/repo") [
+      "adroit-app/Adroit"
+      "adroit-app/adroit-client-core"
+      "adroit-app/adroit-desktop-client"
+      "arto-app/Arto"
+      "arto-app/arto-app.github.io"
+      "arto-app/arto-markdown"
+      "arto-app/arto-web"
+      "arto-app/homebrew-tap"
+      "calendrop-app/Calendrop"
+      "calendrop-app/calendrop-brand"
+      "felis-terminal/felis"
+      "fixpoint/knowtus"
+      "kanaemi-app/kanaemi"
+      "kanaemi-app/kanaemi-app.github.io"
+      "kanaemi-app/kanaemi-dict"
+      "kanaemi-app/vim-kanaemi"
+      "lambdalisue/cattery"
+      "lambdalisue/cclens"
+      "lambdalisue/domainslate"
+      "lambdalisue/dotfiles"
+      "lambdalisue/famulen"
+      "lambdalisue/kuchiyose"
+      "lambdalisue/nix-github-release"
+      "lambdalisue/nvim-aibo"
+      "lambdalisue/rs-metrics-process"
+      "lambdalisue/vim-guise"
+      "lambdalisue/vim-jin"
+      "lambdalisue/vim-lese"
+      "lambdalisue/vitro"
+      "lambdalisue/zenn-articles"
+      "probitas-test/claude-plugins"
+      "probitas-test/echo-servers"
+      "probitas-test/probitas"
+      "probitas-test/probitas-packages"
+      "probitas-test/probitas-test.github.io"
+      "probitas-test/trap-servers"
+      "unofficial-national-economy/service"
+      "vim-fall/fall.vim"
     ];
     # A multi-user install builds through the daemon, so nix needs its socket.
     network.allowUnixSockets = [ "/nix/var/nix/daemon-socket/socket" ];
-    # Skill `!` context lines run sandboxed before the model can pass
-    # allowed_domains, and /pr-review and /pr-update call gh there.
-    network.allowedDomains = [ "api.github.com" ];
+    network.allowedDomains = [
+      # Skill `!` context lines run sandboxed before the model can pass
+      # allowed_domains, and /pr-review and /pr-update call gh there.
+      "api.github.com"
+      # git clone / jj git fetch over HTTPS.
+      "github.com"
+      "codeload.github.com"
+      "objects.githubusercontent.com"
+      # `gh run view --log` downloads job logs from these.
+      "results-receiver.actions.githubusercontent.com"
+      "productionresultssa*.blob.core.windows.net"
+      # The flake registry that `nix shell nixpkgs#…` resolves through.
+      "channels.nixos.org"
+    ];
     # Go binaries such as gh verify TLS through com.apple.trustd.agent; without
     # it they fail with "x509: OSStatus -26276" even when the host is allowed.
     enableWeakerNetworkIsolation = true;
