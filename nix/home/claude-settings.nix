@@ -32,19 +32,30 @@
       # ~/.local/state/vitro; the commands it runs stay isolated in the guest.
       "vitro *"
     ];
+    # Write access covers where routine work lands, not just the session's
+    # cwd: a refusal there only teaches the agent to retry unsandboxed, which
+    # protects nothing. Work spans sibling clones (a crate taken by path from
+    # ../<repo>), and a jj workspace keeps its store in the main checkout.
+    # allowWrite takes no globs, so ~/ghq is named whole.
     filesystem.allowWrite = [
-      # nix evaluates flakes through a SQLite cache under ~/.cache/nix; read-only
-      # there, every `nix develop` fails with "attempt to write a readonly
-      # database".
-      "${homeDirectory}/.cache/nix"
-      # notes.ts creates notes in the notebook.
-      "${homeDirectory}/notebook"
+      "${homeDirectory}/ghq"
+      # nix's flake eval cache, gh, uv, pnpm, codex runtimes, cclens.
+      "${homeDirectory}/.cache"
+      # cargo's index cache and git checkouts; ~/.cargo/bin stays read-only.
+      "${homeDirectory}/.cargo/registry"
+      "${homeDirectory}/.cargo/git"
+      "${homeDirectory}/.npm"
       # pnpm takes its store operation lock under ~/Library/pnpm/store.
       "${homeDirectory}/Library/pnpm"
-      "${homeDirectory}/.cache/gh"
-      "${homeDirectory}/.cache/cclens"
-      # The jj store of the workspace a session works in is added at runtime by
-      # hooks/allow-jj-store.sh.
+      # codex writes sessions and logs here; the codex review skills run it.
+      "${homeDirectory}/.codex"
+      # notes.ts creates notes in the notebook.
+      "${homeDirectory}/notebook"
+    ];
+    # ~/ghq includes this repository, so the source of this policy is kept out
+    # of a sandboxed command's reach; edit it with the Edit tool instead.
+    filesystem.denyWrite = [
+      "${homeDirectory}/ghq/github.com/lambdalisue/dotfiles/nix/home/claude-settings.nix"
     ];
     # A multi-user install builds through the daemon, so nix needs its socket.
     network.allowUnixSockets = [ "/nix/var/nix/daemon-socket/socket" ];
@@ -67,29 +78,6 @@
     enableWeakerNetworkIsolation = true;
   };
   hooks = {
-    SessionStart = [
-      {
-        hooks = [
-          {
-            type = "command";
-            command = "~/.claude/hooks/allow-jj-store.sh";
-            timeout = 5;
-          }
-        ];
-      }
-    ];
-    PostToolUse = [
-      {
-        matcher = "EnterWorktree";
-        hooks = [
-          {
-            type = "command";
-            command = "~/.claude/hooks/allow-jj-store.sh";
-            timeout = 5;
-          }
-        ];
-      }
-    ];
     PreToolUse = [
       {
         matcher = "Write";
