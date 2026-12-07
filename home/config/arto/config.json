@@ -9,6 +9,7 @@
   "markdown": {
     "autoLinkUrls": true,
     "math": true,
+    "htmlEmbed": true,
     "wikiLinks": true,
     "superscript": true,
     "subscript": true,
@@ -22,7 +23,7 @@
   "theme": {
     "defaultTheme": "auto",
     "lightTheme": "light",
-    "darkTheme": "dark",
+    "darkTheme": "dark_dimmed",
     "onStartup": "default",
     "onNewWindow": "default"
   },
@@ -92,7 +93,8 @@
     "charactersPerMinute": 500,
     "minMinutes": 3,
     "showChanges": true,
-    "ignoreWhitespaceChanges": true
+    "ignoreWhitespaceChanges": true,
+    "tickTasks": true
   },
   "lenses": [
     {
