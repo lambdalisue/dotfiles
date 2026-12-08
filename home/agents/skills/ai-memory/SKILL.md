@@ -25,6 +25,25 @@ Inside Famulen, use Famulen's own notebook tools instead of this skill.
 Only Git is needed. Let `notebook.ts` run it; it talks to nothing but the
 clone's `origin`.
 
+### Execution permissions
+
+Even `pull` writes `~/notebook/.git/ai-memory.lock`, Git metadata and
+updated files, and contacts `origin`. A project's workspace sandbox does
+not normally permit these writes or that connection. For `clone`, `pull`
+and `push`, request unsandboxed execution **on the first call**:
+
+- **Codex**: use `exec_command` with
+  `sandbox_permissions: "require_escalated"` and a justification limited to
+  notebook sync.
+- **Claude Code**: use Bash with `dangerouslyDisableSandbox: true`.
+
+Keep sync in its own tool call so this permission does not extend to
+unrelated commands. This selects the required execution mode; approval
+still follows the host's policy. If approval is denied or unavailable,
+use the local copy and report that it could not be refreshed. Do not retry
+the same sandboxed command or change sandbox policy to get around a denial.
+Local reads and `id` do not need unsandboxed execution.
+
 ```bash
 ~/.agents/skills/ai-memory/notebook.ts pull
 
@@ -45,7 +64,6 @@ clone's `origin`.
    and `--agent` and `--model` as they are; leave out what you do not know.
    This skill is the standing permission to push here, and nowhere else.
 
-Run it with the sandbox off when the sandbox refuses the host or the write.
 Do not run `jj` in `~/notebook`, and do not commit or push there by hand.
 
 When a push fails:

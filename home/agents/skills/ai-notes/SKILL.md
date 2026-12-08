@@ -20,10 +20,20 @@ the label `ai-note`. Notes written before they moved there stay in
 
 ## Writing a Note
 
-1. Take in what others wrote, and create the note:
+For notebook sync, follow the **Execution permissions** section of the
+`ai-memory` skill before the first `pull` or `push`: use a separate,
+unsandboxed tool call. `notes.ts new` also writes outside the project;
+request write access if the sandbox does not allow `~/notebook`.
+
+1. Take in what others wrote:
 
    ```bash
    ~/.agents/skills/ai-memory/notebook.ts pull
+   ```
+
+   Create the note in a separate tool call:
+
+   ```bash
    ~/.agents/skills/ai-notes/notes.ts new "<title>" --label <kind> --workgroup <id>
    # => ~/notebook/records/memos/01kat3v8q4zj6m2x9r5c7w1hbn.md
    ```
@@ -124,7 +134,10 @@ not a replacement for it.
 
 ## Reading Notes
 
-1. **Take in what others wrote**: `~/.agents/skills/ai-memory/notebook.ts pull`.
+1. **Take in what others wrote**: run `~/.agents/skills/ai-memory/notebook.ts pull`
+   in a separate tool call with the execution permissions specified by
+   `ai-memory`, from the first attempt. If sync is unavailable, search the
+   local copy and tell the user it may be old.
 2. **List recent notes**: `notes.ts list --limit 20`. File names are ids, so
    find a title in this list.
 3. **Search by content**: Grep across `~/notebook/records/memos` and
