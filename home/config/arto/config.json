@@ -35,7 +35,7 @@
     "minContentWidth": 640.0,
     "recentTrace": "hidden_when_sidebar",
     "recentTraceCount": 6,
-    "onOpen": "close_panel",
+    "onOpen": "keep_open",
     "peekOnHover": false,
     "pinOn": "double_click",
     "onStartup": "default",
@@ -182,6 +182,32 @@
       "timeoutSeconds": 300,
       "on": "block",
       "shortcut": "Ctrl+Alt+b"
+    },
+    {
+      "id": "translate-local",
+      "label": "日本語に翻訳",
+      "display": "page",
+      "translation": {
+        "model": "plamo-3-translate-0.8b",
+        "direction": {
+          "from": "auto",
+          "to": "ja"
+        }
+      },
+      "context": 0,
+      "concurrency": 1,
+      "timeoutSeconds": 300
+    }
+  ],
+  "mounts": [
+    {
+      "id": "slite",
+      "label": "Slite",
+      "driver": "slite"
+    },
+    {
+      "id": "source",
+      "label": "カスタムドライバー"
     }
   ]
 }
