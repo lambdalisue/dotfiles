@@ -72,6 +72,9 @@
       "productionresultssa*.blob.core.windows.net"
       # The flake registry that `nix shell nixpkgs#…` resolves through.
       "channels.nixos.org"
+      # codex signed in with ChatGPT calls its model API here; the codex
+      # review skills run it sandboxed.
+      "chatgpt.com"
     ];
     # Go binaries such as gh verify TLS through com.apple.trustd.agent; without
     # it they fail with "x509: OSStatus -26276" even when the host is allowed.
