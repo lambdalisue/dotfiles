@@ -13,7 +13,7 @@ set -gx PLATFORM (uname)
 # PostgreSQL: hit \e on psql to edit the query in $EDITOR
 set -gx PSQL_EDITOR 'nvim +"setfiletype sql" '
 
-# Editor (neovim is Nix-provided, so it is already on PATH via /etc/fish)
+# Editor (neovim comes from Homebrew; conf.d/10-path.fish puts it on PATH)
 if type -q nvim
     set -gx EDITOR nvim
 else if type -q vim

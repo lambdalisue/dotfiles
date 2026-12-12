@@ -44,6 +44,9 @@
       # bare name works while that tap is present, but qualifying it documents
       # the source and avoids clashing with other git-wt taps.
       "k1low/tap/git-wt"
+      # Not nixpkgs: Homebrew ships new releases well before nixpkgs-unstable.
+      # Linux takes it from Homebrew too (nix/home/linuxbrew.nix).
+      "neovim"
     ];
 
     casks = [

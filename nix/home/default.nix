@@ -26,6 +26,7 @@
   ++ lib.optionals (!isDarwin) [
     ./desktop-apps.nix
     ./gnome.nix
+    ./linuxbrew.nix
   ];
 
   home = {

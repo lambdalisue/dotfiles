@@ -25,7 +25,8 @@
     grpcurl
     just
     mise
-    neovim
+    # neovim: from Homebrew (nix/darwin/homebrew.nix, nix/home/linuxbrew.nix),
+    #   which ships new releases well before nixpkgs-unstable does.
     nodejs  # required by copilot.vim
     ripgrep
     sccache

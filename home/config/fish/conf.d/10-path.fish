@@ -24,7 +24,9 @@ for dir in \
     /opt/homebrew/opt/llvm/bin \
     /opt/homebrew/opt/libpq/bin \
     /opt/homebrew/bin \
-    /opt/homebrew/sbin
+    /opt/homebrew/sbin \
+    /home/linuxbrew/.linuxbrew/bin \
+    /home/linuxbrew/.linuxbrew/sbin
     test -d $dir; and set -a extra_path $dir
 end
 
