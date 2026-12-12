@@ -1,10 +1,17 @@
 {
+  config,
+  lib,
   pkgs,
   desktopApps,
   ...
 }:
 let
-  inherit (desktopApps) cattery arto adroit;
+  inherit (desktopApps)
+    cattery
+    arto
+    adroit
+    kanaemi
+    ;
   inherit (pkgs.stdenv.hostPlatform) system;
   packageOf = app: app.packages.${system}.default;
   # Cattery dlopens libfontconfig, which its wrapper leaves off
@@ -27,6 +34,7 @@ let
     cattery = catteryWithFontconfig;
     arto = packageOf arto;
     adroit = packageOf adroit;
+    kanaemi = packageOf kanaemi;
   };
   # None of the packages ships a .desktop file, so the launcher would not
   # list them; the icons come from each app's source tree.
@@ -64,11 +72,28 @@ in
 {
   home.packages = builtins.attrValues packages;
 
+  # IBus does not search user component directories by default. Put ours first
+  # so a previously installed /usr/share component cannot select an older build.
+  systemd.user.sessionVariables.IBUS_COMPONENT_PATH = "${config.xdg.dataHome}/ibus/component:/usr/share/ibus/component";
+
+  # A pre-existing registry cache otherwise keeps the manually installed engine.
+  home.activation.kanaemiIBusCache = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    if [ -x /usr/bin/ibus ]; then
+      run env IBUS_COMPONENT_PATH=${lib.escapeShellArg config.systemd.user.sessionVariables.IBUS_COMPONENT_PATH} \
+        /usr/bin/ibus write-cache
+    fi
+  '';
+
   # Placed in XDG_DATA_HOME rather than the profile (xdg.desktopEntries): GNOME
   # always reads ~/.local/share/applications, whereas the profile's share/ is
   # on its XDG_DATA_DIRS only once the systemd user manager restarts, which a
   # logout does not guarantee.
-  xdg.dataFile = pkgs.lib.mapAttrs' (
+  xdg.dataFile = {
+    "ibus/component/kanaemi.xml".source = "${packages.kanaemi}/share/ibus/component/kanaemi.xml";
+    "applications/kanaemi-settings.desktop".source =
+      "${packages.kanaemi}/share/applications/kanaemi-settings.desktop";
+  }
+  // pkgs.lib.mapAttrs' (
     name: item:
     pkgs.lib.nameValuePair "applications/${name}.desktop" {
       source = "${pkgs.makeDesktopItem ({ inherit name; } // item)}/share/applications/${name}.desktop";

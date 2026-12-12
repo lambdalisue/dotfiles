@@ -32,8 +32,17 @@ jobs:
             substituters = https://cache.nixos.org https://arto.cachix.org
             trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= arto.cachix.org-1:yaH0JQomRJTosIcTh2xZPKBEny41D7h6QUePYQzWYqc=
 
+      - name: test desktop app updater
+        run: nix shell --inputs-from . nixpkgs#deno -c deno test scripts/update-desktop-apps_test.ts
+
       - name: flake check
         run: nix flake check --no-build
+
+      - name: evaluate Linux home configurations
+        run: |
+          for system in x86_64-linux aarch64-linux; do
+            nix eval --raw ".#homeConfigurations.$system.activationPackage.drvPath"
+          done
 
       - name: evaluate every darwin configuration
         run: |

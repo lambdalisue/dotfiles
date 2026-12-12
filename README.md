@@ -135,13 +135,24 @@ $ just build
 
 ### Update dependencies
 
-Update nixpkgs, nix-darwin, and home-manager to their latest versions, then
-re-apply:
+Use the same commands on Linux and macOS to update dependencies and apps:
 
 ```console
 $ just update
 $ just switch
 ```
+
+`just update` refreshes the Cattery, Arto, Adroit, and Kanaemi release tags in
+`flake.nix` from GitHub's latest published releases, then updates all flake
+inputs (including nixpkgs, nix-darwin, and home-manager). It requires `deno`
+and `gh`, both provided by this configuration; authenticate with `gh auth login`
+if needed. Linux uses these release pins and their binary caches; on macOS,
+`just switch` updates
+the Homebrew casks. The installed versions can differ while a Homebrew tap
+is catching up with a release.
+
+On Linux, Kanaemi is registered with IBus. After the first `just switch`,
+log out and back in, then add Kanaemi under Japanese in GNOME's input sources.
 
 ## Linux (Fedora etc.)
 

@@ -25,9 +25,10 @@
     # (macOS takes the Homebrew casks). Pinned to release tags with their own
     # nixpkgs, because only release builds are pushed to each app's Cachix
     # cache; following this flake's nixpkgs or a branch would build from source.
-    cattery.url = "github:lambdalisue/cattery/v0.5.2";
-    arto.url = "github:arto-app/Arto/v0.47.2";
-    adroit.url = "github:adroit-app/Adroit/v0.8.0";
+    cattery.url = "github:lambdalisue/cattery/v0.6.1";
+    arto.url = "github:arto-app/Arto/v0.47.3";
+    adroit.url = "github:adroit-app/Adroit/v0.11.0";
+    kanaemi.url = "github:kanaemi-app/kanaemi/v1.2.3";
   };
 
   outputs =
@@ -39,6 +40,7 @@
       cattery,
       arto,
       adroit,
+      kanaemi,
       ...
     }:
     let
@@ -94,8 +96,7 @@
           # be read-only), so derive it from the home directory on the
           # convention that the repo is always cloned to the same location.
           homeRoot = if isDarwin then "/Users/${username}" else "/home/${username}";
-          dotfilesDir =
-            hostCfg.dotfilesDir or "${homeRoot}/ghq/github.com/lambdalisue/dotfiles";
+          dotfilesDir = hostCfg.dotfilesDir or "${homeRoot}/ghq/github.com/lambdalisue/dotfiles";
         in
         home-manager.lib.homeManagerConfiguration {
           # Instantiate nixpkgs with allowUnfree so home.packages may include
@@ -107,7 +108,14 @@
           };
           extraSpecialArgs = {
             inherit username dotfilesDir isDarwin;
-            desktopApps = { inherit cattery arto adroit; };
+            desktopApps = {
+              inherit
+                cattery
+                arto
+                adroit
+                kanaemi
+                ;
+            };
             # Upstream's buildInputs test the deprecated stdenv.isLinux /
             # stdenv.isDarwin, which prints an evaluation warning on every
             # switch. Replacing the attribute keeps that expression unforced;

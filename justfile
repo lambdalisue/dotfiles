@@ -45,6 +45,7 @@ build:
 build:
     nix build --no-link .#homeConfigurations.{{ hm }}.activationPackage
 
-# Update flake inputs (nixpkgs, nix-darwin, home-manager).
+# Update desktop app releases and flake inputs on every OS; apply with `just switch`.
 update:
+    deno run --allow-read=flake.nix --allow-write=flake.nix --allow-run scripts/update-desktop-apps.ts
     nix flake update

@@ -21,7 +21,7 @@ just switch
 # Preview without activating
 just build
 
-# Update flake inputs (nixpkgs, nix-darwin, home-manager)
+# Update desktop app release tags and all flake inputs
 just update
 ```
 
@@ -44,7 +44,7 @@ home-manager switch --flake .#x86_64-linux     # Fedora etc.
 On **Linux** there is no nix-darwin (the distro owns the system); only the
 home-manager step runs. macOS-only pieces (Homebrew, system defaults, and the
 Darwin-gated home entries like ssh) are excluded
-automatically off macOS. The user's own desktop apps (Cattery, Arto, Adroit),
+automatically off macOS. The user's own desktop apps (Cattery, Arto, Adroit, Kanaemi),
 Homebrew casks on macOS, come from their flakes on Linux instead
 (`nix/home/desktop-apps.nix`).
 
