@@ -51,6 +51,14 @@
       "${homeDirectory}/.codex"
       # notes.ts creates notes in the notebook.
       "${homeDirectory}/notebook"
+      # vitro's lock, VM records and overlays, its regenerated ssh_config, and
+      # golden images. excludedCommands only matches a command line that starts
+      # with `vitro`, so vitro called from a just recipe or a script runs here.
+      # This covers the qemu backend only: lume (the macOS backend) still fails
+      # to create files under ~/.lume even with that directory allowed.
+      "${homeDirectory}/.local/state/vitro"
+      "${homeDirectory}/.local/share/vitro"
+      "${homeDirectory}/.config/vitro"
     ];
     # ~/ghq includes this repository, so the source of this policy is kept out
     # of a sandboxed command's reach; edit it with the Edit tool instead.
@@ -58,7 +66,13 @@
       "${homeDirectory}/ghq/github.com/lambdalisue/dotfiles/nix/home/claude-settings.nix"
     ];
     # A multi-user install builds through the daemon, so nix needs its socket.
-    network.allowUnixSockets = [ "/nix/var/nix/daemon-socket/socket" ];
+    network.allowUnixSockets = [
+      "/nix/var/nix/daemon-socket/socket"
+      # qemu's QMP socket, which vitro drives each VM through.
+      "${homeDirectory}/.local/state/vitro/vms"
+    ];
+    # vitro probes for a free loopback port to forward the guest's SSH to.
+    network.allowLocalBinding = true;
     network.allowedDomains = [
       # Skill `!` context lines run sandboxed before the model can pass
       # allowed_domains, and /pr-review and /pr-update call gh there.
