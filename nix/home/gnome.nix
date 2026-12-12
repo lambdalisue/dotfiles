@@ -13,5 +13,7 @@
     # it, but needs a rebuilt i915 module on every kernel update; the timeout
     # is still 2500 us as of Linux 7.3. Drop this once a kernel waits longer.
     "org/gnome/desktop/session".idle-delay = lib.hm.gvariant.mkUint32 0;
+
+    "org/gnome/desktop/input-sources".xkb-options = [ "ctrl:nocaps" ];
   };
 }
