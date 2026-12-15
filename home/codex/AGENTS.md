@@ -60,8 +60,8 @@ exactly that.
    before editing for it, or, if the edits already landed in `@`,
    `jj split -m "<message>" <paths>`.
 
-Messages follow the repository's documented convention, else Conventional
-Commits (`<type>[scope]: <subject>`, the body explains WHY), in the
+Messages follow the repository's documented convention, else Scoped Commits
+(`<scope>: <description>`, no type prefix, the body explains WHY), in the
 repository's language. One `-m` per paragraph:
 `jj describe -m "<subject>" -m "<body>"`.
 

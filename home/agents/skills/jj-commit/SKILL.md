@@ -28,8 +28,16 @@ argument-hint: "[--new | --squash] [context]"
   `CLAUDE.md`, `CONTRIBUTING.md`, and `.gitmessage` at the repository root for a
   commit-message convention first. The defaults below apply only when the
   repository documents nothing.
-- **Conventional Commits**: `<type>[scope]: <subject>` + body (the WHY) +
-  footer; breaking changes use `feat!` / `fix!` only.
+- **Scoped Commits** (the convention `oss-init` scaffolds):
+  `<scope>: <description>` + body (the WHY). No type prefix — not `feat:`,
+  `fix:` or `docs(x):`.
+  - The scope names where the change is: the component, package or directory
+    it touches. Several scopes are joined with `, `; a change across the whole
+    tree uses `treewide`.
+  - The description starts in lower case, has no trailing period, and stays
+    within 72 characters.
+  - A release commit is `release: vX.Y.Z`. A breaking change says so in the
+    body and carries a `BREAKING CHANGE:` trailer.
 - **Description = WHY** (t-wada): the body explains why, not what. The message
   language follows the repository (`jj log -r '::trunk()' --limit 5`; default
   English).

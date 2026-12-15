@@ -30,7 +30,7 @@ that.
 6. **Finish** by leaving `@` described. The next task starts again at step 2.
 
 Opening, describing, and splitting the change you are working on are part of
-editing — do them without asking. The message conventions (Conventional
+editing — do them without asking. The message conventions (Scoped
 Commits, WHY in the body, the repository's language) are in
 `~/.agents/skills/jj-commit/SKILL.md`.
 
