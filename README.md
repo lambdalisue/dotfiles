@@ -258,6 +258,32 @@ paths. Codex keeps its workspace sandbox and uses automatic approval review.
 
 3. Apply: `just switch` (dotfile symlinks are home-manager-managed)
 
+## Private Git OAuth hosts
+
+`git-credential-oauth` is installed with Git but is enabled only by local
+configuration. Keep private hostnames in `~/.gitconfig.local`, which the shared
+Git config already includes. For example (replace the example hostname):
+
+```gitconfig
+[credential "https://forge.example.com"]
+  helper =
+  helper = cache --timeout 7200
+  helper = oauth-interactive
+  oauthClientId = a4792ccc-144e-407e-86c9-5e7d8d9c3269
+  oauthAuthURL = /login/oauth/authorize
+  oauthTokenURL = /login/oauth/access_token
+```
+
+These OAuth values follow the [Forgejo documentation][forgejo-oauth]. The empty
+helper resets inherited helpers only for this host; its tokens stay in memory
+for two hours. The first authenticated Git operation opens a browser. The
+`oauth-interactive` wrapper skips login when `GIT_TERMINAL_PROMPT=0`,
+`GCM_INTERACTIVE=never`, or `credential.interactive=false` is set, so unattended
+operations can use cached credentials and otherwise fail without opening a
+browser. Other hosts keep their existing helpers.
+
+[forgejo-oauth]: https://forgejo.org/docs/latest/user/authentication/oauth2-provider/
+
 ## Adding packages
 
 - **CLI tools** — add to `home.packages` in `nix/home/packages.nix`

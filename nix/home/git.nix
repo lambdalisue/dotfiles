@@ -5,6 +5,7 @@
   # in PATH. jj runs colocated on top of Git, so git stays installed.
   home.packages = with pkgs; [
     git
+    git-credential-oauth
     git-lfs
     jujutsu
   ];
