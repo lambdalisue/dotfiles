@@ -10,7 +10,7 @@ Uses Slite MCP tools directly — no external scripts required.
 
 ## Parent Collection
 
-All notes MUST be created under the "ありすえメモ" collection.
+Create every note under the "ありすえメモ" collection.
 
 - **parentNoteId**: `VSfehtphYIDN1C`
 

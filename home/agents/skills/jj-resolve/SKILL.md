@@ -38,7 +38,7 @@ is not a conflict.
    b. **Materialize**: `jj new <id>`. The working copy now shows the conflict
       markers of `<id>`. List the files with `jj resolve --list -r <id>`.
 
-   c. **Resolve** — Task tool, `subagent_type: "jj-resolve"`, prompt in
+   c. **Resolve** — Agent tool, `subagent_type: "jj-resolve"`, prompt in
       English with the change ID, the conflicted files, and the repository
       root. The agent edits the files to remove the markers and runs no jj or
       git write command.

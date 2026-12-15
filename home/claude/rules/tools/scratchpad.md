@@ -4,11 +4,14 @@ cclens-targets: [path-not-found]
 
 # Scratchpad and `$TMPDIR` Are Different Directories
 
-The session scratchpad (`/private/tmp/claude-501/<project>/<session>/scratchpad`)
-and the sandbox's `$TMPDIR` (`/tmp/claude-501/`) are **not** the same place. A
-file written to one is not in the other:
+The session scratchpad and the sandbox's `$TMPDIR` are different directories,
+so a file written to one is not in the other:
 
     cat: /tmp/claude-501/q4.json: No such file or directory
+
+Take the scratchpad's absolute path from the "Scratchpad directory" line of the
+system prompt each session; Claude Code chooses it per session and its shape
+changes between versions, so never build it from a remembered pattern.
 
 - Read a file back by the **same absolute path** it was written to. Do not
   rewrite a scratchpad path as `$TMPDIR/<file>`.

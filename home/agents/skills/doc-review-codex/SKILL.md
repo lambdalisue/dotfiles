@@ -65,7 +65,7 @@ Codex review. N findings, most severe first. Reviewed `{path}` ({document_type})
 
 ## codex exec CLI usage
 
-**CRITICAL**: Follow these exact command patterns. Do NOT deviate or experiment.
+Run codex only in this form:
 
 ```bash
 codex exec --sandbox read-only "PROMPT" 2>&1
