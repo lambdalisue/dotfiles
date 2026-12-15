@@ -70,8 +70,10 @@ If it reports no reviewable changes, stop and report that.
 Codex findings are not automatically correct. For each finding in the report, read
 the code and its callers and mark it:
 
-- `CONFIRMED` — the scenario reproduces from the code as written
-- `PLAUSIBLE` — cannot be ruled out, but not demonstrated
+- `CONFIRMED` — you took it to `walked` or `ran` yourself (the proof levels in
+  `/code-review-codex`): the scenario reproduces from the code as written
+- `PLAUSIBLE` — it stops at `asserted` or `cited`: cannot be ruled out, but not
+  demonstrated
 - `WRONG` — does not hold (record why); it never enters Step D
 
 Cross-check the ledger: a finding already closed in an earlier round (fixed, wrong,

@@ -27,6 +27,10 @@ description: Code review using OpenAI Codex CLI with project context (rules, dif
   severe first, no headers, no severity markers. Each finding is one line of
   `` `path:line` — one-sentence defect `` plus a category tag, followed by the
   concrete failure scenario. See "Output shape".
+- **A finding is only as good as its proof.** A review that reads convincingly
+  reads that way whether or not it is true. Every finding names the one fact the
+  failure depends on and how far that fact was proven (see "Proof levels").
+  Risks that need some future change to matter are not findings.
 - **Never reshape changes or push**, even with `--fix`. Fixes land in the current
   change `@`; splitting them out belongs to `/jj-commit` on explicit user request.
 
@@ -41,9 +45,11 @@ N findings, most severe first. Reviewed {scope}.
 
 1. `path/to/file:line` — One sentence stating the defect. [correctness]
    Scenario: concrete inputs or state → wrong output or crash.
+   Proof: walked — the step-by-step path through `a.ts:12` → `b.ts:40`.
    Fix: what to change.
 2. `path/to/other.ts:88` — One sentence. [efficiency]
    Scenario: …
+   Proof: …
    Fix: …
 ```
 
@@ -56,6 +62,20 @@ N findings, most severe first. Reviewed {scope}.
 - With nothing to report, the whole report is one line: `No findings. Reviewed
   {scope}.`
 - After `--fix`, each finding is reported again with an outcome suffix (see Step 5).
+
+## Proof levels
+
+`Proof` states how far the fact a finding depends on was taken, lowest to
+highest, with the evidence for that level:
+
+1. `asserted` — stated, nothing more. Worthless on its own.
+2. `cited` — points at the real `path:line`, or the library's own source.
+3. `walked` — follows the failure step by step through the cited lines and shows
+   it is reached (or, for a claim of safety, that it is not).
+4. `ran` — a command, test or script against the real code printed the failure;
+   quote the command and the output.
+
+Push each finding as far up as is cheap and say where it stopped.
 
 ## codex exec CLI usage
 
@@ -99,12 +119,12 @@ Build the prompt and run `codex exec`:
 
 **Committed changes**:
 ```bash
-codex exec --sandbox read-only "Review the code changes between {base} and HEAD. Focus on: design mistakes, architectural misfit, best practices violations, security holes, logic bugs. Ignore style/naming/formatting nits. Output findings in Japanese." 2>&1
+codex exec --sandbox read-only "Review the code changes between {base} and HEAD. Focus on: design mistakes, architectural misfit, best practices violations, security holes, logic bugs. Ignore style/naming/formatting nits and risks that need a future change to matter. For each finding, name the one fact the failure depends on and prove it as far as you can: cite the real file:line, walk the failure step by step through the code, or run a command that shows it and quote the output. Say which of these you reached. Output findings in Japanese." 2>&1
 ```
 
 **Uncommitted changes**:
 ```bash
-codex exec --sandbox read-only "Review the uncommitted changes (staged and unstaged). Focus on: design mistakes, architectural misfit, best practices violations, security holes, logic bugs. Ignore style/naming/formatting nits. Output findings in Japanese." 2>&1
+codex exec --sandbox read-only "Review the uncommitted changes (staged and unstaged). Focus on: design mistakes, architectural misfit, best practices violations, security holes, logic bugs. Ignore style/naming/formatting nits and risks that need a future change to matter. For each finding, name the one fact the failure depends on and prove it as far as you can: cite the real file:line, walk the failure step by step through the code, or run a command that shows it and quote the output. Say which of these you reached. Output findings in Japanese." 2>&1
 ```
 
 **Do NOT**: retry with different invocations on failure. If the command fails, report the error as-is.
@@ -113,8 +133,10 @@ codex exec --sandbox read-only "Review the uncommitted changes (staged and unsta
 
 Codex output is prose in whatever shape codex chose. Do not relay it verbatim —
 restate every finding in the "Output shape" above: one entry per finding with
-`path:line`, a one-sentence defect, a category tag, and the scenario. Drop
-anything codex reported that is a style/naming/formatting nit. Use codex's
+`path:line`, a one-sentence defect, a category tag, the scenario, and the proof
+level codex actually reached — `asserted` when codex gave no evidence, whatever
+it claimed. Drop anything codex reported that is a style/naming/formatting nit
+or a risk that needs a future change to matter. Use codex's
 `{scope}` wording: `changes since {base}` or `uncommitted changes`.
 
 Prefix the report with one line so the reader knows which reviewer spoke:
@@ -127,8 +149,10 @@ Without `--fix`, **STOP here**.
 Codex findings are not automatically correct. Before touching anything:
 
 1. **Verify** each finding against the actual code (Read the file and its callers)
-   and mark it `CONFIRMED` (the scenario reproduces from the code as written) or
-   `PLAUSIBLE` (cannot be ruled out, but not demonstrated).
+   and mark it `CONFIRMED` (you took it to `walked` or `ran` yourself: the
+   scenario reproduces from the code as written) or `PLAUSIBLE` (it stops at
+   `asserted` or `cited`: cannot be ruled out, but not demonstrated). Codex's own
+   claimed level does not count until you reproduce it.
 2. **Apply** every `CONFIRMED` finding with Edit/Write, following the established
    patterns of the surrounding code. Leave `PLAUSIBLE` findings unapplied — the
    bundled `/code-review --fix` applies only what it is confident in, and so does
