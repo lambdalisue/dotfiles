@@ -1,7 +1,6 @@
 ---
 name: yubikey-signing-setup
-description: Set up per-device GPG commit signing with the YubiKey on a fresh machine — import the card's public key, create a local sign-only subkey, verify, and publish the updated key. Explicit invocation only.
-disable-model-invocation: true
+description: Set up per-device GPG commit signing with the YubiKey on a fresh machine — import the card's public key, create a local sign-only subkey, verify, and publish the updated key. Use only when the user asks to set up commit signing on this machine.
 ---
 
 # YubiKey per-device signing setup

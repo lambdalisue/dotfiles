@@ -1,6 +1,5 @@
 ---
 name: jj-workspace
-disable-model-invocation: true
 description: Create a colocated jj workspace under .claude/worktrees with a name derived from the planned change
 ---
 

@@ -1,6 +1,5 @@
 ---
 name: pr-create
-disable-model-invocation: true
 allowed-tools: Bash(jj log:*), Bash(jj diff:*), Bash(jj st:*), Bash(jj bookmark list:*), Bash(jj git push:*), Bash(git ls-remote:*), Bash(gh as:*)
 description: Create a pull request with title and body based on the changes under the current jj bookmark, pushing that bookmark first when the remote lacks it
 ---
@@ -10,6 +9,12 @@ description: Create a pull request with title and body based on the changes unde
 The user invoking `/pr-create` IS the explicit intent to create the PR — and
 to push the one bookmark the PR is opened from. Do NOT ask for approval for
 either.
+
+The model may invoke this skill too, but only when the user asked for a pull
+request in the current message, in any wording (`/pr-create` written
+mid-sentence, "PR を作って", "push して PR にして"). That request stands in for
+the slash command. Never invoke it on your own initiative because the work
+looks finished.
 
 **Self-contained**: this skill reads jj, pushes, and runs `gh as -q gh pr create`
 directly from the top-level session. Do NOT spawn a subagent.
