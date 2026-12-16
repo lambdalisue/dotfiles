@@ -20,7 +20,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        # Omit macos-latest in routine CI due to hosted runner queue
+        # constraints; macOS is checked locally (`just ci`) and built on release.
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7.0.1
@@ -60,5 +62,9 @@ jobs:
   # The package `nix profile install github:{{owner}}/{{project}}` installs,
   # built on each system the flake lists from the archive GitHub serves — the
   # source such an install fetches, and the only one with VERSION filled in.
+  # Omit macos-latest in routine CI (the workflow default includes it);
+  # release builds still include macOS.
   nix:
     uses: lambdalisue/nix-github-release/.github/workflows/build.yml@{{nix_github_release_version}}
+    with:
+      runners: '["ubuntu-latest", "ubuntu-24.04-arm"]'

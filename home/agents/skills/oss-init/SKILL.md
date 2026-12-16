@@ -160,10 +160,16 @@ they do.
   record of the version; manifests hold a placeholder the workflow stamps.
   A flake fetched at the tag builds as the tag too, through
   `lambdalisue/nix-github-release` (the stack says how).
+- **No macOS runners in routine CI.** Omit `macos-latest` from routine CI
+  workflows (`push` / `pull_request`): run CI on `ubuntu-latest` and
+  `windows-latest` only, and pass `runners: '["ubuntu-latest",
+  "ubuntu-24.04-arm"]'` to `lambdalisue/nix-github-release` in CI. Keep
+  `macos-latest` in `release.yml` (and verify macOS locally with `just ci`).
 - **CI runs what the release runs.** A step that only a release would run —
   stamping the version, packaging — lives in a script that CI also runs with
-  a placeholder version, on every OS the release builds for. Otherwise its
-  first run is the release, and a mistake costs a published version.
+  a placeholder version, on the CI OSes (`ubuntu-latest` and `windows-latest`;
+  macOS runs locally via `just ci`). Otherwise its first run is the release,
+  and a mistake costs a published version.
 - **No long-lived tokens.** Registries are published to through OIDC trusted
   publishing.
 - **Each layer holds one thing.** ADR: one decision and why. Spec: the
