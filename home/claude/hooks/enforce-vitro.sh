@@ -42,7 +42,10 @@ CMD="$command" exec perl -e '
             next;
         }
         if ($ch eq chr(39) || $ch eq chr(34)) { $q = $ch; $cur .= $ch; next; }
-        last if $ch eq "#" && ($cur eq "" || $cur =~ /\s$/);
+        if ($ch eq "#" && ($cur eq "" || $cur =~ /\s$/)) {
+            $i++ while $i + 1 < @ch && $ch[$i + 1] ne "\n";
+            next;
+        }
         $redirect = 1 if $ch =~ /[<>]/;
         if ($ch =~ /[|&;()\n`]/) { push @seg, $cur; $cur = ""; next; }
         $cur .= $ch;

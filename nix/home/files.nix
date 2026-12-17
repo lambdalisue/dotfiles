@@ -9,6 +9,10 @@
 let
   link = config.lib.file.mkOutOfStoreSymlink;
   artoDefaultDirectory = "${config.home.homeDirectory}/Documents/Arto";
+  kanaemiConfig = {
+    target = lib.escapeShellArg "${config.home.homeDirectory}/Library/Application Support/kanaemi/config.toml";
+    source = lib.escapeShellArg "${dotfilesDir}/home/config/kanaemi/config.toml";
+  };
 in
 {
   # Common platform entries (from .dotfiles.tsv)
@@ -86,18 +90,24 @@ in
   # Kanaemi's settings window saves config.toml by renaming a new file over
   # it, which replaces the link with a regular file. checkLinkTargets would
   # then back that file up, and refuse once a backup is already there. Take the
-  # saved content into the repository instead, where `jj diff` shows it, and
-  # let linkGeneration put the link back.
+  # saved content into the repository instead, where `jj diff` shows it; with
+  # the contents equal, checkLinkTargets lets the file pass. The file is removed
+  # only once the checks are through, so a refusal elsewhere leaves Kanaemi its
+  # config, and linkGeneration then puts the link back.
   home.activation.kanaemiConfigWriteBack = lib.mkIf isDarwin (
     lib.hm.dag.entryBefore [ "checkLinkTargets" ] ''
-      target=${lib.escapeShellArg "${config.home.homeDirectory}/Library/Application Support/kanaemi/config.toml"}
-      source=${lib.escapeShellArg "${dotfilesDir}/home/config/kanaemi/config.toml"}
-      if [[ -f $target && ! -L $target ]]; then
-        if ! cmp -s "$target" "$source"; then
-          run cp "$target" "$source"
-          echo "kanaemi: took the config Kanaemi saved into $source"
-        fi
-        run rm "$target"
+      if [[ -f ${kanaemiConfig.target} && ! -L ${kanaemiConfig.target} ]] &&
+        ! cmp -s ${kanaemiConfig.target} ${kanaemiConfig.source}; then
+        run cp ${kanaemiConfig.target} ${kanaemiConfig.source}
+        echo "kanaemi: took the config Kanaemi saved into "${kanaemiConfig.source}
+      fi
+    ''
+  );
+  home.activation.kanaemiConfigUnlink = lib.mkIf isDarwin (
+    lib.hm.dag.entryBetween [ "linkGeneration" ] [ "writeBoundary" ] ''
+      if [[ -f ${kanaemiConfig.target} && ! -L ${kanaemiConfig.target} ]] &&
+        cmp -s ${kanaemiConfig.target} ${kanaemiConfig.source}; then
+        run rm ${kanaemiConfig.target}
       fi
     ''
   );

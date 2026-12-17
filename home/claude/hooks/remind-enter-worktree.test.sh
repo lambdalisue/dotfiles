@@ -31,6 +31,8 @@ check "/other/.claude/worktrees/x" "cd /other && jj workspace add --name x -r 't
 check "/repo/.claude/worktrees/x" "jj --color never workspace add --name x .claude/worktrees/x"
 check "/repo/.claude/worktrees/a" "jj workspace add --name a .claude/worktrees/a # comment .claude/worktrees/b"
 
+check "/repo/.claude/worktrees/x" $'# make it\njj workspace add --name x .claude/worktrees/x'
+
 check "" "jj workspace list"
 check "" "jj workspace remove x"
 check "" "jj describe -m 'workspace add'"

@@ -37,6 +37,8 @@ check 2 "vitro destroy linux-1 >/dev/null 2>&1; vitro run --rm linux -- true"
 check 2 "vitro run linux 2>&1 | tail -3; vitro exec linux uname -a"
 check 2 "timeout 600 vitro test"
 check 2 "vitro restart linux-1 && vitro exec linux-1 true"
+check 2 $'# prepare\ncd /repo && vitro run linux -- true'
+check 2 $'vitro status # look first\nvitro run linux -- true'
 
 # --- the sandbox is already off ----------------------------------------------
 SANDBOX_OFF=true check 0 "cd /repo && vitro run --rm --sync . linux -- just ci 2>&1 | tail -20"
@@ -47,6 +49,7 @@ check 0 "vitro exec linux-1 sh -c 'uname -a' | tail -3"
 check 0 "vitro destroy linux-1 >/dev/null 2>&1"
 check 0 "echo vitro run linux | wc -l"
 check 0 "rg -n 'vitro run' README.md"
+check 0 "jj log # then vitro run linux | tail"
 
 if [[ "$fail" == 0 ]]; then
     echo "ok"
