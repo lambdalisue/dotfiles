@@ -21,13 +21,16 @@ every step of that work happens inside it.
 ## How to Create One
 
 ```sh
-jj workspace add --name <name> -r 'trunk()' .claude/worktrees/<name>
+jj workspace add --name <name> -r 'trunk()' -m "<message>" .claude/worktrees/<name>
 ```
 
 - `<name>` is the planned change in kebab-case (`fix-login-timeout`): the
   workspace and directory name, not a branch. The bookmark comes at push time.
 - `-r 'trunk()'` starts from the remote default branch; omit it to start from
   the current checkout's parent.
+- `-m` opens the change with its description. A separate
+  `jj -R <workspace path> describe` before entering the workspace fails in the
+  sandbox (see below).
 - `git.colocate = true` adds a Git worktree, so `git`, `gh` and build tools
   keep working inside. `.claude/worktrees/` is gitignored globally and is the
   one location `EnterWorktree` accepts without a prompt.
@@ -46,8 +49,6 @@ before the first build:
 the copy is tens of gigabytes. Do not share one `CARGO_TARGET_DIR` instead —
 parallel workspaces would fight over its build lock.
 
-Then open the change: `jj -R <workspace path> describe -m "<message>"`.
-
 Finish with `jj workspace remove <name>`: it deletes the directory, ignored
 files included, and the Git worktree; the changes stay in the repository.
 Never `jj workspace forget` — it leaves the directory and its `target/` on disk,
@@ -62,6 +63,13 @@ make worktrees jj does not know about.
 After `jj workspace add`, enter it once with `EnterWorktree` and
 **`path: <the .claude/worktrees/<name> path>`** — this rule is the explicit
 authorization the tool requires. Leave with `ExitWorktree(action: "keep")`.
+
+Enter before running anything in it. The sandbox keeps `.git/worktrees/`
+read-only except for the worktree the session entered with `EnterWorktree`,
+and a colocated workspace keeps its Git index there, so `jj describe`, `jj new`
+and `jj st` fail on `index.lock` until then. A `cd` into the directory does not
+count. Claude Code builds that block in, and no sandbox setting lifts it. The
+`remind-enter-worktree.sh` hook repeats this after every `jj workspace add`.
 
 ## The Shell cwd Resets Between Calls — Workspace or Not
 

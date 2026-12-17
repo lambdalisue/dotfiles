@@ -42,15 +42,18 @@ subagent.
 
 3. **Create** — if approved:
    ```bash
-   jj workspace add --name <name> -r 'trunk()' <repo root>/.claude/worktrees/<name>
-   jj -R <repo root>/.claude/worktrees/<name> describe -m "<description>"
+   jj workspace add --name <name> -r 'trunk()' -m "<description>" <repo root>/.claude/worktrees/<name>
    ```
-   Run `jj workspace add` outside the sandbox. When `<repo root>/target`
-   exists, clone it before entering, inside the sandbox:
+   Run `jj workspace add` outside the sandbox; `-m` opens the change with its
+   description, so no separate `jj describe` runs before the session has
+   entered the workspace. When `<repo root>/target` exists, clone it before
+   entering, inside the sandbox:
    ```bash
    /bin/cp -c -R <repo root>/target <repo root>/.claude/worktrees/<name>/target
    ```
    Then enter it with `EnterWorktree` (`path:` the new directory) and confirm.
+   Until then the sandbox refuses every jj command that touches the new
+   workspace's working copy (see `~/.claude/rules/jj/workspace.md`).
 
 4. **Finish** — when the work is done, `jj workspace remove <name>` (outside
    the sandbox) deletes the directory and its `target/`. Never

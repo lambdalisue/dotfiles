@@ -137,6 +137,18 @@
         ];
       }
     ];
+    PostToolUse = [
+      {
+        matcher = "Bash";
+        hooks = [
+          {
+            type = "command";
+            command = "~/.claude/hooks/remind-enter-worktree.sh";
+            timeout = 5;
+          }
+        ];
+      }
+    ];
   };
   statusLine = {
     type = "command";
