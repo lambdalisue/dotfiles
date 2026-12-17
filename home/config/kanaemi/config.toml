@@ -54,6 +54,7 @@ pass_while_composing = []
 
 # 候補モード
 [keys.candidates]
+"shift+backspace" = "@forget"
 "space#hold" = "@begin"
 #"backspace" = "@backspace"
 #"space" = "@next"
