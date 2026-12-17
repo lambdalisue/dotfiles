@@ -30,6 +30,8 @@
       "~/.agents/skills/ai-memory/notebook.ts *"
       # vitro starts and drives VMs through its own lock and state under
       # ~/.local/state/vitro; the commands it runs stay isolated in the guest.
+      # Only a call that is this command alone matches; enforce-vitro.sh
+      # refuses a VM start wrapped in anything else.
       "vitro *"
     ];
     # Write access covers where routine work lands, not just the session's
@@ -122,6 +124,11 @@
           {
             type = "command";
             command = "~/.claude/hooks/enforce-nix-path.sh";
+            timeout = 5;
+          }
+          {
+            type = "command";
+            command = "~/.claude/hooks/enforce-vitro.sh";
             timeout = 5;
           }
         ];
