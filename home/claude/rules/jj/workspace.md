@@ -10,7 +10,10 @@ Work that **modifies the repository** starts in a dedicated jj workspace, and
 every step of that work happens inside it.
 
 - **Investigation needs no workspace.** Reading, searching, read-only commands,
-  answering questions and planning stay in the current checkout.
+  answering questions and planning stay in the current checkout. Run `jj sync`
+  there once before reading the code, or you read whatever `main` was when the
+  checkout last moved. When it reports that it left `@` in place, the files may
+  be old: read the current ones with `jj file show -r 'trunk()' <path>`.
 - **Cut it before the first edit**, not after a file is already changed in the
   wrong checkout.
 - **Already inside a workspace? Stay there.** Inspect the main checkout by
@@ -20,10 +23,21 @@ every step of that work happens inside it.
 
 ## How to Create One
 
+Sync first, as its own call, then create:
+
+```sh
+jj sync
+```
+
 ```sh
 jj workspace add --name <name> -r 'trunk()' -m "<message>" .claude/worktrees/<name>
 ```
 
+- `jj sync` (an alias in `~/.config/jj/config.toml`) fetches, then moves an
+  empty, undescribed `@` onto `trunk()`; it leaves any other `@` alone.
+- `trunk()` is the remote default branch **as of the last fetch**; without the
+  sync the workspace starts from a stale base. If the fetch fails, stop and
+  report it instead of cutting from the old base.
 - `<name>` is the planned change in kebab-case (`fix-login-timeout`): the
   workspace and directory name, not a branch. The bookmark comes at push time.
 - `-r 'trunk()'` starts from the remote default branch; omit it to start from

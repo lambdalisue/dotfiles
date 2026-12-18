@@ -40,7 +40,12 @@ subagent.
 2. **Approve** — AskUserQuestion with "Approve", "Edit" (let the user modify),
    "Cancel".
 
-3. **Create** — if approved:
+3. **Create** — if approved, sync first, as its own call: `trunk()` is only as
+   new as the last fetch. If the fetch fails, stop and report it.
+   ```bash
+   jj sync
+   ```
+   Then create the workspace:
    ```bash
    jj workspace add --name <name> -r 'trunk()' -m "<description>" <repo root>/.claude/worktrees/<name>
    ```

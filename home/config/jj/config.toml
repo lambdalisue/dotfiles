@@ -32,6 +32,23 @@ else
 fi
 ''']
 
+# Bring an idle checkout up to date without touching work in progress. Unlike
+# pull it never rebases: it only moves an @ that is empty, undescribed and
+# unbookmarked, and whose parents are already part of trunk().
+sync = ["util", "exec", "--", "sh", "-c", '''
+jj git fetch || exit
+current=$(jj log --no-graph -r 'trunk() & ::@' -T 'change_id') || exit
+idle=$(jj log --no-graph -r '@ & empty() & description(exact:"") ~ bookmarks()' -T 'change_id') || exit
+ahead=$(jj log --no-graph -r '@- ~ ::trunk()' -T 'change_id') || exit
+if [ -n "$current" ]; then
+  echo 'sync: @ already contains trunk()' >&2
+elif [ -n "$idle" ] && [ -z "$ahead" ]; then
+  jj new 'trunk()'
+else
+  echo 'sync: @ holds work, left in place; its files may be older than trunk()' >&2
+fi
+''']
+
 # jj has no current branch to push. Advance the closest bookmark to the latest
 # change (see revsets.bookmark-advance-to), then push it.
 push = ["util", "exec", "--", "sh", "-c", "jj bookmark advance && jj git push"]
