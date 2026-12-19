@@ -2,7 +2,7 @@
 name: doc-review
 allowed-tools: Bash(akasha-archive:*), Bash(rg:*), Bash(ls:*), Read, Glob, Grep, Agent, Edit, Write, AskUserQuestion
 argument-hint: "<path-or-keyword> [--fix]"
-description: Review documentation quality — AI notes, Slite notes, plans, and specifications; --fix applies the findings to the document
+description: Review documentation quality — Akasha Archive documents, Slite notes, plans, and specifications; --fix applies the findings to the document
 ---
 
 ## Arguments
@@ -11,7 +11,7 @@ description: Review documentation quality — AI notes, Slite notes, plans, and 
 
 - **File path**: Direct path to a document to review (e.g., a note in Akasha Archive)
 - **Keyword**: Search term to find documents to review (e.g., "auth design", "proxy")
-- **"latest"**: Review the most recent AI note
+- **"latest"**: Review the most recent document in Akasha Archive
 - `--fix` (optional flag): After reporting, verify and apply the findings to the
   document (see Step 6). Without it the skill is read-only. Same meaning as the
   bundled `/code-review --fix`.
@@ -67,9 +67,16 @@ N findings, most severe first. Reviewed `{path}` ({document_type}).
 Based on the argument:
 
 1. **File path**: Read the file directly
-2. **"latest"**: List the newest notes as the `ai-notes` skill says, then read the first
+2. **"latest"**: Take the document with the newest `date` in Akasha Archive.
+   `akasha-archive status` gives it as `archive_dir`; `search` does not sort
+   by date, so list the dates directly:
+
+   ```bash
+   rg -m1 --no-heading --with-filename -N '^date: ' -g '*.md' "<archive_dir>" | sort -t: -k3 -r | head
+   ```
+
 3. **Keyword**: Search for matching documents:
-   - Search AI notes as the `ai-notes` skill says, `~/Compost/AI-Notes/` included
+   - Use `akasha-archive search`, and Grep the older notes in `~/Compost/AI-Notes/`
    - If multiple matches, list them and ask the user to choose (use AskUserQuestion)
 
 Resolve to an **absolute path** (expand `~`). If the document cannot be found, inform the user and **STOP**.

@@ -8,8 +8,7 @@ carried to the user's other machines by iCloud Drive:
 - **Archive** (`akasha-archive`) — whole documents: contracts, holdings,
   people and companies, and dated notes such as plans and reports.
 
-The skills of the same names hold how to call them; `ai-notes` holds the
-conventions for notes.
+The skills of the same names hold how to call them.
 
 Distinct from its neighbours:
 

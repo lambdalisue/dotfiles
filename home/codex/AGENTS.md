@@ -19,7 +19,7 @@ Everything else known about the user is there too: recall it with the
 `akasha-cortex` skill before answering anything about their machines,
 contracts, people, preferences or ways of working. Record a preference, a
 correction or a changed fact there in the same turn. Finished documents live
-in Akasha Archive (the `akasha-archive` and `ai-notes` skills).
+in Akasha Archive (the `akasha-archive` skill).
 
 ## Workflow
 
@@ -38,6 +38,21 @@ in Akasha Archive (the `akasha-archive` and `ai-notes` skills).
 
 - If the repository path contains `attmcojp`, write all comments, log messages, and error messages in **Japanese** unless otherwise instructed
 - For all other repositories, write all comments, log messages, and error messages in **English** unless otherwise instructed
+
+# Writing Documents
+
+## Language
+
+Write documents in Japanese. Write in English only where English is already
+the main language, such as an open-source repository.
+
+## Diagrams
+
+Draw a figure with a ` ```mermaid ` block. When Mermaid cannot express it (a
+screen mock-up, nested regions, a layout where position carries meaning), use
+HTML and CSS in a ` ```html-embed ` block, which Arto and Zenn draw as a
+figure. Scripts do not run there; use `light-dark(<light>, <dark>)` for
+colours so that the figure follows the reader's theme.
 
 # Version Control Is jj — Describe First, Then Implement
 
