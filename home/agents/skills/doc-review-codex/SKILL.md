@@ -100,7 +100,7 @@ Based on the argument:
    ```
 
 3. **Keyword**: Search for matching documents:
-   - Use `akasha-archive search`, and Grep the older notes in `~/Compost/AI-Notes/`
+   - Use `akasha-archive search`
    - If multiple match, list them and ask the user to choose (AskUserQuestion)
 
 Resolve to an **absolute path** (expand `~`). If the document cannot be found,

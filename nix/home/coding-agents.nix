@@ -108,8 +108,6 @@ in
       ]
       ++ [
         "--allow"
-        "${config.home.homeDirectory}/Compost/AI-Notes"
-        "--allow"
         (if isDarwin then "/private/tmp/claude-501" else "/tmp/claude-1000")
       ];
     };

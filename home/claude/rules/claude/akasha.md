@@ -10,11 +10,8 @@ carried to the user's other machines by iCloud Drive:
 
 The skills of the same names hold how to call them.
 
-Distinct from its neighbours:
-
-- `~/.claude/projects/<project>/memory/` (auto memory) — what only matters in
-  one repository, machine-local.
-- `~/Compost/AI-Notes/` — older notes. Read only, never write there.
+Distinct from `~/.claude/projects/<project>/memory/` (auto memory), which
+holds what only matters in one repository and stays on one machine.
 
 ## Read before answering
 
