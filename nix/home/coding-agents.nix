@@ -5,15 +5,23 @@
   dotfilesDir,
   isDarwin,
   desktopApps,
+  akasha,
   ...
 }:
 let
+  iCloudAkasha = "${config.home.homeDirectory}/Library/Mobile Documents/com~apple~CloudDocs/Akasha";
   link = config.lib.file.mkOutOfStoreSymlink;
   # Flakes contain only tracked sources, so downloaded/synced skills are not
   # enrolled in Home Manager just because an application installed them.
   skills = lib.attrNames (
     lib.filterAttrs (_: type: type == "directory") (builtins.readDir ../../home/agents/skills)
   );
+  # The skills that ship with Akasha, from the same revision as its commands.
+  akashaSkills = {
+    akasha-cortex = "${akasha.akasha-cortex}/skills/akasha-cortex";
+    akasha-cortex-dream = "${akasha.akasha-cortex}/skills/akasha-cortex-dream";
+    akasha-archive = "${akasha.akasha-archive}/skills/akasha-archive";
+  };
   claudeAssets = [
     "CLAUDE.md"
     "agents"
@@ -46,6 +54,7 @@ let
       roots = map (agent: "${config.home.homeDirectory}/.${agent}/skills") [ "agents" "codex" ];
       managed = skills;
       retired = [
+        "ai-memory"
         "code-review"
         "deal-review"
         "git-commit"
@@ -64,7 +73,8 @@ let
     lib.genAttrs (map (name: ".${agent}/skills/${name}") skills) (path: {
       source = link "${dotfilesDir}/home/agents/skills/${lib.last (lib.splitString "/" path)}";
       force = true;
-    });
+    })
+    // lib.mapAttrs' (name: source: lib.nameValuePair ".${agent}/skills/${name}" { inherit source; }) akashaSkills;
   assetFiles =
     agent: paths:
     lib.genAttrs (map (path: ".${agent}/${path}") paths) (path: {
@@ -99,8 +109,12 @@ in
         "mcp"
         "--allow"
         "."
+      ]
+      ++ lib.optionals isDarwin [
         "--allow"
-        "${config.home.homeDirectory}/notebook"
+        "${iCloudAkasha}/Archive"
+      ]
+      ++ [
         "--allow"
         "${config.home.homeDirectory}/Compost/AI-Notes"
         "--allow"
@@ -118,6 +132,11 @@ in
       approval_policy = "on-request";
       approvals_reviewer = "auto_review";
       sandbox_mode = "workspace-write";
+      # Akasha Cortex and Archive write here from any project.
+      sandbox_workspace_write.writable_roots = [
+        "${config.home.homeDirectory}/.local/share/akasha"
+      ]
+      ++ lib.optionals isDarwin [ iCloudAkasha ];
       desktop.followUpQueueMode = "steer";
       features = {
         js_repl = false;

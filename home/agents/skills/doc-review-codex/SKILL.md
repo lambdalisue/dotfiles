@@ -1,6 +1,6 @@
 ---
 name: doc-review-codex
-allowed-tools: Bash(codex exec:*), Bash(deno run:*), Bash(ls:*), Bash(wc:*), Read, Glob, Grep, Edit, Write, AskUserQuestion
+allowed-tools: Bash(codex exec:*), Bash(akasha-archive:*), Bash(rg:*), Bash(ls:*), Bash(wc:*), Read, Glob, Grep, Edit, Write, AskUserQuestion
 argument-hint: "<path-or-keyword> [--fix]"
 description: Documentation review using OpenAI Codex CLI — AI notes, Slite notes, plans, and specifications; --fix applies the findings to the document
 ---
@@ -9,7 +9,7 @@ description: Documentation review using OpenAI Codex CLI — AI notes, Slite not
 
 `$ARGUMENTS` = `{path-or-keyword} [--fix]`
 
-- **File path**: Direct path to a document to review (e.g., `~/notebook/records/memos/<id>.md`)
+- **File path**: Direct path to a document to review (e.g., a note in Akasha Archive)
 - **Keyword**: Search term to find documents to review (e.g., "auth design", "proxy")
 - **"latest"**: Review the most recent AI note
 - `--fix` (optional flag): After reporting, verify and apply the findings to the
@@ -91,11 +91,10 @@ codex exec --sandbox read-only "PROMPT" 2>&1
 Based on the argument:
 
 1. **File path**: use it directly
-2. **"latest"**: `~/.agents/skills/ai-notes/notes.ts list --limit 1` →
-   take the most recent note
-3. **Keyword**: `~/.agents/skills/ai-notes/notes.ts list --limit 20`
-   and filter, or Grep across `~/notebook/records/memos/` and `~/Compost/AI-Notes/`. If multiple match, list them
-   and ask the user to choose (AskUserQuestion)
+2. **"latest"**: list the newest notes as the `ai-notes` skill says and take
+   the first
+3. **Keyword**: search AI notes as the `ai-notes` skill says,
+   `~/Compost/AI-Notes/` included. If multiple match, list them and ask the user to choose (AskUserQuestion)
 
 Resolve to an **absolute path** (expand `~`). If the document cannot be found,
 inform the user and **STOP**.

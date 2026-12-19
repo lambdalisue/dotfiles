@@ -5,9 +5,13 @@
 
 ## Standing Rules Learned About the User
 
-The `ai-memory` skill maintains this file; follow it in every task.
+The rules that hold in every task are pinned in Akasha Cortex, and a
+SessionStart hook puts them in front of the session. When they are not there
+(a subagent, a failed hook), read them before acting:
 
-@~/notebook/memory/core.md
+```sh
+echo '{"pinned":true,"fields":["id","text"],"limit":1000}' | akasha-cortex inspect
+```
 
 ## Workflow
 

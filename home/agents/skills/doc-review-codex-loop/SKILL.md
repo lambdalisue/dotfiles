@@ -1,7 +1,7 @@
 ---
 name: doc-review-codex-loop
 disable-model-invocation: true
-allowed-tools: Skill, Read, Edit, Write, Glob, Grep, Bash(codex exec:*), Bash(deno run:*), Bash(ls:*), Bash(wc:*), AskUserQuestion
+allowed-tools: Skill, Read, Edit, Write, Glob, Grep, Bash(codex exec:*), Bash(akasha-archive:*), Bash(rg:*), Bash(ls:*), Bash(wc:*), AskUserQuestion
 argument-hint: "<path-or-keyword>"
 description: Repeat /doc-review-codex and apply its findings until the document is clean, with a per-round nitpick self-check
 ---

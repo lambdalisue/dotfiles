@@ -8,8 +8,18 @@
 
 ## Standing Rules Learned About the User
 
-Before any other work, read `~/notebook/memory/core.md` and follow it in every
-task. The `ai-memory` skill maintains it.
+The rules that hold in every task are pinned in Akasha Cortex. Read them
+before any other work, and follow them:
+
+```sh
+echo '{"pinned":true,"fields":["id","text"],"limit":1000}' | akasha-cortex inspect
+```
+
+Everything else known about the user is there too: recall it with the
+`akasha-cortex` skill before answering anything about their machines,
+contracts, people, preferences or ways of working. Record a preference, a
+correction or a changed fact there in the same turn. Finished documents live
+in Akasha Archive (the `akasha-archive` and `ai-notes` skills).
 
 ## Workflow
 

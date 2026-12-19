@@ -21,6 +21,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # What agents remember about the user, and the documents they keep. Both
+    # build with their own nixpkgs and toolchain, as their CI does. Fetched by
+    # Git because GitHub writes `git describe` into the archives it serves: a
+    # tag added later to the pinned commit would change the locked hash.
+    akasha-cortex.url = "git+https://github.com/akasha-app/akasha-cortex?shallow=1";
+    akasha-archive.url = "git+https://github.com/akasha-app/akasha-archive?shallow=1";
+
     # The user's own desktop apps, installed from these flakes on Linux only
     # (macOS takes the Homebrew casks). Pinned to release tags with their own
     # nixpkgs, because only release builds are pushed to each app's Cachix
@@ -36,6 +43,8 @@
       nix-darwin,
       home-manager,
       mermaid-rs-renderer,
+      akasha-cortex,
+      akasha-archive,
       cattery,
       arto,
       kanaemi,
@@ -106,6 +115,7 @@
           };
           extraSpecialArgs = {
             inherit username dotfilesDir isDarwin;
+            akasha = { inherit akasha-cortex akasha-archive; };
             desktopApps = {
               inherit
                 cattery

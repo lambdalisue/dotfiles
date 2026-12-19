@@ -17,17 +17,15 @@
       "Bash(jj git init:*)"
       "Bash(jj git fetch:*)"
       "Bash(jj workspace add:*)"
-      "Bash(~/.agents/skills/ai-memory/notebook.ts:*)"
+      "Bash(akasha-cortex:*)"
+      "Bash(akasha-archive:*)"
       "EnterWorktree"
     ];
     defaultMode = "auto";
   };
   sandbox = {
     enabled = true;
-    # It talks to the user's own machine over the tailnet, which the sandbox's
-    # proxy refuses, and writes ~/notebook.
     excludedCommands = [
-      "~/.agents/skills/ai-memory/notebook.ts *"
       # vitro starts and drives VMs through its own lock and state under
       # ~/.local/state/vitro; the commands it runs stay isolated in the guest.
       # Only a call that is this command alone matches; enforce-vitro.sh
@@ -51,8 +49,10 @@
       "${homeDirectory}/Library/pnpm"
       # codex writes sessions and logs here; the codex review skills run it.
       "${homeDirectory}/.codex"
-      # notes.ts creates notes in the notebook.
-      "${homeDirectory}/notebook"
+      # Akasha Cortex and Archive: their databases, and the folder that iCloud
+      # carries between machines (the documents and what each machine changed).
+      "${homeDirectory}/.local/share/akasha"
+      "${homeDirectory}/Library/Mobile Documents/com~apple~CloudDocs/Akasha"
       # vitro's lock, VM records and overlays, its regenerated ssh_config, and
       # golden images. excludedCommands only matches a command line that starts
       # with `vitro`, so vitro called from a just recipe or a script runs here.
@@ -97,6 +97,17 @@
     enableWeakerNetworkIsolation = true;
   };
   hooks = {
+    SessionStart = [
+      {
+        hooks = [
+          {
+            type = "command";
+            command = "~/.claude/hooks/load-pinned-memories.sh";
+            timeout = 10;
+          }
+        ];
+      }
+    ];
     PreToolUse = [
       {
         matcher = "Write";

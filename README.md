@@ -231,7 +231,8 @@ Personal skills have one source of truth in `home/agents/skills/`. Home Manager
 links each skill into both `~/.agents/skills/` (Codex) and `~/.claude/skills/`
 (Claude); edits are immediately visible to both. Add a skill directory there,
 then run `just home` to register it with both applications. Do not copy skills
-between discovery directories. Application-bundled skills and downloaded plugins
+between discovery directories. The Akasha skills are linked the same way, from
+the revision of Akasha that `flake.lock` pins. Application-bundled skills and downloaded plugins
 remain owned by their applications.
 
 Activation removes old personal copies and retired Git workflows from
@@ -257,6 +258,28 @@ paths. Codex keeps its workspace sandbox and uses automatic approval review.
    ```
 
 3. Apply: `just switch` (dotfile symlinks are home-manager-managed)
+
+## Akasha
+
+What agents know about me lives outside this repository, in two commands Home
+Manager installs together with their skills: [Akasha Cortex][] keeps short
+memories, [Akasha Archive][] keeps whole documents. Nothing they hold belongs
+here. Memories pinned in Cortex reach every Claude Code session through the
+`load-pinned-memories.sh` hook; Codex reads them as `AGENTS.md` tells it to.
+
+On macOS both travel between machines through `Akasha/` in iCloud Drive.
+Archive uses it as it is. Cortex keeps its database on the machine, so connect
+each new Mac once, after `just home`:
+
+```console
+$ akasha-cortex share "$HOME/Library/Mobile Documents/com~apple~CloudDocs/Akasha/Cortex"
+$ akasha-cortex install model   # optional: semantic search
+```
+
+On Linux both stay on the machine, under `~/.local/share/akasha`.
+
+[Akasha Cortex]: https://github.com/akasha-app/akasha-cortex
+[Akasha Archive]: https://github.com/akasha-app/akasha-archive
 
 ## Private Git OAuth hosts
 
