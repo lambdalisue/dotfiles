@@ -4,7 +4,7 @@ export async function updateReleases(
   latest: (repo: string) => Promise<string>,
 ): Promise<string> {
   const pins = [...source.matchAll(
-    /\b(cattery|arto|adroit|kanaemi)\.url = "github:([^"/]+\/[^"/]+)\/(v[^"/]+)";/g,
+    /\b(cattery|arto|kanaemi)\.url = "github:([^"/]+\/[^"/]+)\/(v[^"/]+)";/g,
   )];
   const replacements = await Promise.all(
     pins.map(async ([line, name, repo]) => {

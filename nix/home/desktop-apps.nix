@@ -9,7 +9,6 @@ let
   inherit (desktopApps)
     cattery
     arto
-    adroit
     kanaemi
     ;
   inherit (pkgs.stdenv.hostPlatform) system;
@@ -33,7 +32,6 @@ let
   packages = {
     cattery = catteryWithFontconfig;
     arto = packageOf arto;
-    adroit = packageOf adroit;
     kanaemi = packageOf kanaemi;
   };
   # None of the packages ships a .desktop file, so the launcher would not
@@ -59,13 +57,6 @@ let
         "Viewer"
       ];
       mimeTypes = [ "text/markdown" ];
-    };
-    adroit = {
-      desktopName = "Adroit";
-      genericName = "Agent Workspace";
-      exec = pkgs.lib.getExe packages.adroit;
-      icon = "${adroit}/assets/logo/adroit-icon.svg";
-      categories = [ "Development" ];
     };
   };
 in
