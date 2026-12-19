@@ -1,5 +1,5 @@
 .addons
-.zcompdump
+.zcompdump*
 .zcompcache
 .zsh_sessions
 *.zwc
