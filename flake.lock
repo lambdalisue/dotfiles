@@ -1,33 +1,11 @@
 {
   "nodes": {
-    "adroit": {
+    "arto": {
       "inputs": {
         "crane": "crane",
         "nix-github-release": "nix-github-release",
         "nixpkgs": "nixpkgs",
         "rust-overlay": "rust-overlay"
-      },
-      "locked": {
-        "lastModified": 1795960340,
-        "narHash": "sha256-gSQs9wYI2wH7MK3HOygR1ILi0HpPzTTsbxnr2N+ObxE=",
-        "owner": "adroit-app",
-        "repo": "Adroit",
-        "rev": "0363a99bb532aa31551d70018c34457294e18850",
-        "type": "github"
-      },
-      "original": {
-        "owner": "adroit-app",
-        "ref": "v0.11.0",
-        "repo": "Adroit",
-        "type": "github"
-      }
-    },
-    "arto": {
-      "inputs": {
-        "crane": "crane_2",
-        "nix-github-release": "nix-github-release_2",
-        "nixpkgs": "nixpkgs_2",
-        "rust-overlay": "rust-overlay_2"
       },
       "locked": {
         "lastModified": 1795950692,
@@ -46,10 +24,10 @@
     },
     "cattery": {
       "inputs": {
-        "crane": "crane_3",
-        "nix-github-release": "nix-github-release_3",
-        "nixpkgs": "nixpkgs_3",
-        "rust-overlay": "rust-overlay_3"
+        "crane": "crane_2",
+        "nix-github-release": "nix-github-release_2",
+        "nixpkgs": "nixpkgs_2",
+        "rust-overlay": "rust-overlay_2"
       },
       "locked": {
         "lastModified": 1797085281,
@@ -68,21 +46,6 @@
     },
     "crane": {
       "locked": {
-        "lastModified": 1791754810,
-        "narHash": "sha256-cN0Mgk+sQtCJcGWs9H4M0CnLRAuC4I8aCwiBTcBJs6E=",
-        "owner": "ipetkov",
-        "repo": "crane",
-        "rev": "bd63bf1d0a0f6dcacd7549c714a671ee63b0db6a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ipetkov",
-        "repo": "crane",
-        "type": "github"
-      }
-    },
-    "crane_2": {
-      "locked": {
         "lastModified": 1794962885,
         "narHash": "sha256-zrweT2tXbcWiJMACOhOr2eYFJKVa6g59ouRaZ3BS5Do=",
         "owner": "ipetkov",
@@ -96,7 +59,7 @@
         "type": "github"
       }
     },
-    "crane_3": {
+    "crane_2": {
       "locked": {
         "lastModified": 1793836618,
         "narHash": "sha256-TREenflwEjxOSq292FYwbc3kEm7TDRtXCZRNWEdjBmg=",
@@ -111,7 +74,7 @@
         "type": "github"
       }
     },
-    "crane_4": {
+    "crane_3": {
       "locked": {
         "lastModified": 1790899423,
         "narHash": "sha256-THGtz65UGJU+sonZidRboyCMk+9DclpMF7pwL4uDV4M=",
@@ -166,10 +129,10 @@
     },
     "kanaemi": {
       "inputs": {
-        "crane": "crane_4",
-        "nix-github-release": "nix-github-release_4",
-        "nixpkgs": "nixpkgs_4",
-        "rust-overlay": "rust-overlay_4"
+        "crane": "crane_3",
+        "nix-github-release": "nix-github-release_3",
+        "nixpkgs": "nixpkgs_3",
+        "rust-overlay": "rust-overlay_3"
       },
       "locked": {
         "lastModified": 1797074773,
@@ -231,28 +194,6 @@
     "nix-github-release": {
       "inputs": {
         "nixpkgs": [
-          "adroit",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794638954,
-        "narHash": "sha256-DLpKcNwBUiH6GX9RKF2Hl53xD6mrFmBPexlGOpGEiLI=",
-        "owner": "lambdalisue",
-        "repo": "nix-github-release",
-        "rev": "f6fd9d6dfbc98ec1791b90c0a94cd4d78e328811",
-        "type": "github"
-      },
-      "original": {
-        "owner": "lambdalisue",
-        "ref": "v0.1.2",
-        "repo": "nix-github-release",
-        "type": "github"
-      }
-    },
-    "nix-github-release_2": {
-      "inputs": {
-        "nixpkgs": [
           "arto",
           "nixpkgs"
         ]
@@ -272,7 +213,7 @@
         "type": "github"
       }
     },
-    "nix-github-release_3": {
+    "nix-github-release_2": {
       "inputs": {
         "nixpkgs": [
           "cattery",
@@ -294,7 +235,7 @@
         "type": "github"
       }
     },
-    "nix-github-release_4": {
+    "nix-github-release_3": {
       "inputs": {
         "nixpkgs": [
           "kanaemi",
@@ -318,19 +259,6 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1791956154,
-        "narHash": "sha256-gJX2+xcImvxBCI3bp7zXKLUX2AwsdTxMgJ1UX/5Hm/o=",
-        "rev": "55bfb4d7437bd4e09ab7cba58a43bd68eb310044",
-        "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1092090.55bfb4d7437b/nixexprs.tar.xz"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
-      }
-    },
-    "nixpkgs_2": {
-      "locked": {
         "lastModified": 1795249095,
         "narHash": "sha256-8JDgyVvWUZg5m9hNlL8Ge9aT647ng3Ukc8NPMiKNTPQ=",
         "owner": "NixOS",
@@ -345,7 +273,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_3": {
+    "nixpkgs_2": {
       "locked": {
         "lastModified": 1794386569,
         "narHash": "sha256-W60urNAgQVS8bhNWH0bQsYoiagds8m38oTDUjEOM9FE=",
@@ -358,7 +286,7 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
       }
     },
-    "nixpkgs_4": {
+    "nixpkgs_3": {
       "locked": {
         "lastModified": 1790822859,
         "narHash": "sha256-VBA0QerzzmL+4wxgtwiCdiLwLpJg2/9xOxhgO3BRJQA=",
@@ -371,7 +299,7 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
       }
     },
-    "nixpkgs_5": {
+    "nixpkgs_4": {
       "locked": {
         "lastModified": 1796878850,
         "narHash": "sha256-TlmpqH6o1ciXoNPdBIHY8RT2AiH9EOpE5wBr7PCz4eI=",
@@ -389,39 +317,16 @@
     },
     "root": {
       "inputs": {
-        "adroit": "adroit",
         "arto": "arto",
         "cattery": "cattery",
         "home-manager": "home-manager",
         "kanaemi": "kanaemi",
         "mermaid-rs-renderer": "mermaid-rs-renderer",
         "nix-darwin": "nix-darwin",
-        "nixpkgs": "nixpkgs_5"
+        "nixpkgs": "nixpkgs_4"
       }
     },
     "rust-overlay": {
-      "inputs": {
-        "nixpkgs": [
-          "adroit",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1792133817,
-        "narHash": "sha256-LivT78KkZ18adR5daoXj2nlIOxuLw6B96nvW4FOl4d0=",
-        "ref": "refs/heads/master",
-        "rev": "ec07af44be2e0ce4e1a17e00a97d44232607c1ec",
-        "shallow": true,
-        "type": "git",
-        "url": "https://github.com/oxalica/rust-overlay"
-      },
-      "original": {
-        "shallow": true,
-        "type": "git",
-        "url": "https://github.com/oxalica/rust-overlay"
-      }
-    },
-    "rust-overlay_2": {
       "inputs": {
         "nixpkgs": [
           "arto",
@@ -443,7 +348,7 @@
         "url": "https://github.com/oxalica/rust-overlay"
       }
     },
-    "rust-overlay_3": {
+    "rust-overlay_2": {
       "inputs": {
         "nixpkgs": [
           "cattery",
@@ -465,7 +370,7 @@
         "url": "https://github.com/oxalica/rust-overlay"
       }
     },
-    "rust-overlay_4": {
+    "rust-overlay_3": {
       "inputs": {
         "nixpkgs": [
           "kanaemi",

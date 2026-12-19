@@ -142,7 +142,7 @@ $ just update
 $ just switch
 ```
 
-`just update` refreshes the Cattery, Arto, Adroit, and Kanaemi release tags in
+`just update` refreshes the Cattery, Arto, and Kanaemi release tags in
 `flake.nix` from GitHub's latest published releases, then updates all flake
 inputs (including nixpkgs, nix-darwin, and home-manager). It requires `deno`
 and `gh`, both provided by this configuration; authenticate with `gh auth login`

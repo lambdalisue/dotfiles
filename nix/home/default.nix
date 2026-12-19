@@ -67,13 +67,11 @@
       extra-substituters = [
         "https://cattery.cachix.org"
         "https://arto.cachix.org"
-        "https://adroit.cachix.org"
         "https://kanaemi.cachix.org"
       ];
       extra-trusted-public-keys = [
         "cattery.cachix.org-1:frzBm72XcypYioWUU6wTLUlTJHQKLLN7cnaLMos4WqE="
         "arto.cachix.org-1:yaH0JQomRJTosIcTh2xZPKBEny41D7h6QUePYQzWYqc="
-        "adroit.cachix.org-1:fWcTwjPH//igrya2gumlBcKRSzhRr3p4JqHAsFL8N9Y="
         "kanaemi.cachix.org-1:TIkDbHQ6HmPzHQBXdOVhLSTff2LiCWJOJhKdIUWC238="
       ];
     };

@@ -27,7 +27,6 @@
     # cache; following this flake's nixpkgs or a branch would build from source.
     cattery.url = "github:lambdalisue/cattery/v0.6.1";
     arto.url = "github:arto-app/Arto/v0.47.3";
-    adroit.url = "github:adroit-app/Adroit/v0.11.0";
     kanaemi.url = "github:kanaemi-app/kanaemi/v1.2.3";
   };
 
@@ -39,7 +38,6 @@
       mermaid-rs-renderer,
       cattery,
       arto,
-      adroit,
       kanaemi,
       ...
     }:
@@ -112,7 +110,6 @@
               inherit
                 cattery
                 arto
-                adroit
                 kanaemi
                 ;
             };
