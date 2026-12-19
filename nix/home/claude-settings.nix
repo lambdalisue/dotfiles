@@ -184,6 +184,8 @@
     "kuchiyose@kuchiyose" = true;
     "figures@figures" = true;
     "vitro@vitro" = true;
+    "akasha-cortex@akasha-cortex" = true;
+    "akasha-archive@akasha-archive" = true;
   };
   extraKnownMarketplaces = {
     gh-as = {
@@ -222,6 +224,20 @@
       source = {
         source = "github";
         repo = "lambdalisue/vitro";
+      };
+      autoUpdate = true;
+    };
+    akasha-cortex = {
+      source = {
+        source = "github";
+        repo = "akasha-app/akasha-cortex";
+      };
+      autoUpdate = true;
+    };
+    akasha-archive = {
+      source = {
+        source = "github";
+        repo = "akasha-app/akasha-archive";
       };
       autoUpdate = true;
     };

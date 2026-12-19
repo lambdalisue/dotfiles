@@ -5,7 +5,6 @@
   dotfilesDir,
   isDarwin,
   desktopApps,
-  akasha,
   ...
 }:
 let
@@ -16,12 +15,6 @@ let
   skills = lib.attrNames (
     lib.filterAttrs (_: type: type == "directory") (builtins.readDir ../../home/agents/skills)
   );
-  # The skills that ship with Akasha, from the same revision as its commands.
-  akashaSkills = {
-    akasha-cortex = "${akasha.akasha-cortex}/skills/akasha-cortex";
-    akasha-cortex-dream = "${akasha.akasha-cortex}/skills/akasha-cortex-dream";
-    akasha-archive = "${akasha.akasha-archive}/skills/akasha-archive";
-  };
   claudeAssets = [
     "CLAUDE.md"
     "agents"
@@ -73,8 +66,7 @@ let
     lib.genAttrs (map (name: ".${agent}/skills/${name}") skills) (path: {
       source = link "${dotfilesDir}/home/agents/skills/${lib.last (lib.splitString "/" path)}";
       force = true;
-    })
-    // lib.mapAttrs' (name: source: lib.nameValuePair ".${agent}/skills/${name}" { inherit source; }) akashaSkills;
+    });
   assetFiles =
     agent: paths:
     lib.genAttrs (map (path: ".${agent}/${path}") paths) (path: {
@@ -154,6 +146,8 @@ in
             "lua-lsp@claude-plugins-official"
             "rust-analyzer-lsp@claude-plugins-official"
             "probitas@probitas-test"
+            "akasha-cortex@akasha-cortex"
+            "akasha-archive@akasha-archive"
           ]
           (_: {
             enabled = true;
@@ -166,6 +160,14 @@ in
         probitas-test = {
           source_type = "git";
           source = "https://github.com/probitas-test/claude-plugins.git";
+        };
+        akasha-cortex = {
+          source_type = "git";
+          source = "https://github.com/akasha-app/akasha-cortex.git";
+        };
+        akasha-archive = {
+          source_type = "git";
+          source = "https://github.com/akasha-app/akasha-archive.git";
         };
       };
     };
