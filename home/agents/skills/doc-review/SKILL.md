@@ -1,6 +1,6 @@
 ---
 name: doc-review
-allowed-tools: Bash(deno run:*), Bash(ls:*), Read, Glob, Grep, Agent, Edit, Write, AskUserQuestion
+allowed-tools: Bash(akasha-archive:*), Bash(rg:*), Bash(ls:*), Read, Glob, Grep, Agent, Edit, Write, AskUserQuestion
 argument-hint: "<path-or-keyword> [--fix]"
 description: Review documentation quality — AI notes, Slite notes, plans, and specifications; --fix applies the findings to the document
 ---
@@ -9,7 +9,7 @@ description: Review documentation quality — AI notes, Slite notes, plans, and 
 
 `$ARGUMENTS` = `{path-or-keyword} [--fix]`
 
-- **File path**: Direct path to a document to review (e.g., `~/notebook/records/memos/<id>.md`)
+- **File path**: Direct path to a document to review (e.g., a note in Akasha Archive)
 - **Keyword**: Search term to find documents to review (e.g., "auth design", "proxy")
 - **"latest"**: Review the most recent AI note
 - `--fix` (optional flag): After reporting, verify and apply the findings to the
@@ -67,9 +67,9 @@ N findings, most severe first. Reviewed `{path}` ({document_type}).
 Based on the argument:
 
 1. **File path**: Read the file directly
-2. **"latest"**: Run `~/.agents/skills/ai-notes/notes.ts list --limit 1` to get the most recent note, then read it
+2. **"latest"**: List the newest notes as the `ai-notes` skill says, then read the first
 3. **Keyword**: Search for matching documents:
-   - Search AI notes: `~/.agents/skills/ai-notes/notes.ts list --limit 20` and filter, or use Grep across `~/notebook/records/memos/` and `~/Compost/AI-Notes/`
+   - Search AI notes as the `ai-notes` skill says, `~/Compost/AI-Notes/` included
    - If multiple matches, list them and ask the user to choose (use AskUserQuestion)
 
 Resolve to an **absolute path** (expand `~`). If the document cannot be found, inform the user and **STOP**.

@@ -1,11 +1,55 @@
 {
   "nodes": {
-    "arto": {
+    "akasha-archive": {
       "inputs": {
         "crane": "crane",
         "nix-github-release": "nix-github-release",
         "nixpkgs": "nixpkgs",
         "rust-overlay": "rust-overlay"
+      },
+      "locked": {
+        "lastModified": 1797683635,
+        "narHash": "sha256-8PLM4QMuCZ2S0JDuf2Yp0P+MrKY9Hd/giGIbFfnj6Og=",
+        "ref": "refs/heads/main",
+        "rev": "5a66db0afc5f8a4103839b3939a900c3abec5ada",
+        "shallow": true,
+        "type": "git",
+        "url": "https://github.com/akasha-app/akasha-archive"
+      },
+      "original": {
+        "shallow": true,
+        "type": "git",
+        "url": "https://github.com/akasha-app/akasha-archive"
+      }
+    },
+    "akasha-cortex": {
+      "inputs": {
+        "crane": "crane_2",
+        "nix-github-release": "nix-github-release_2",
+        "nixpkgs": "nixpkgs_2",
+        "rust-overlay": "rust-overlay_2"
+      },
+      "locked": {
+        "lastModified": 1797683626,
+        "narHash": "sha256-0Z2Xr2jNHOOswMKtYtRXWIM8IY+XdBEk4zVtTjgH8Rg=",
+        "ref": "refs/heads/main",
+        "rev": "0cbac7ae79a0d3f73e55b60556961584fdb2a108",
+        "shallow": true,
+        "type": "git",
+        "url": "https://github.com/akasha-app/akasha-cortex"
+      },
+      "original": {
+        "shallow": true,
+        "type": "git",
+        "url": "https://github.com/akasha-app/akasha-cortex"
+      }
+    },
+    "arto": {
+      "inputs": {
+        "crane": "crane_3",
+        "nix-github-release": "nix-github-release_3",
+        "nixpkgs": "nixpkgs_3",
+        "rust-overlay": "rust-overlay_3"
       },
       "locked": {
         "lastModified": 1795950692,
@@ -24,10 +68,10 @@
     },
     "cattery": {
       "inputs": {
-        "crane": "crane_2",
-        "nix-github-release": "nix-github-release_2",
-        "nixpkgs": "nixpkgs_2",
-        "rust-overlay": "rust-overlay_2"
+        "crane": "crane_4",
+        "nix-github-release": "nix-github-release_4",
+        "nixpkgs": "nixpkgs_4",
+        "rust-overlay": "rust-overlay_4"
       },
       "locked": {
         "lastModified": 1797085281,
@@ -46,6 +90,36 @@
     },
     "crane": {
       "locked": {
+        "lastModified": 1797383977,
+        "narHash": "sha256-u1XjFo2JhkMnUTMTEdR1GiI5LOnFJf24fobt1D9U9OQ=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "d998cece3aa3e1b6bbb405f361af53b7e3682406",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
+    "crane_2": {
+      "locked": {
+        "lastModified": 1797382045,
+        "narHash": "sha256-wR9Z41kgrnEBJ1cm2WZMIyCJ4Sso3nv/K/Lu5TP68kc=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "2acc8197d07c4153192355d9bf89ced8f8c08bba",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
+    "crane_3": {
+      "locked": {
         "lastModified": 1794962885,
         "narHash": "sha256-zrweT2tXbcWiJMACOhOr2eYFJKVa6g59ouRaZ3BS5Do=",
         "owner": "ipetkov",
@@ -59,7 +133,7 @@
         "type": "github"
       }
     },
-    "crane_2": {
+    "crane_4": {
       "locked": {
         "lastModified": 1793836618,
         "narHash": "sha256-TREenflwEjxOSq292FYwbc3kEm7TDRtXCZRNWEdjBmg=",
@@ -74,7 +148,7 @@
         "type": "github"
       }
     },
-    "crane_3": {
+    "crane_5": {
       "locked": {
         "lastModified": 1790899423,
         "narHash": "sha256-THGtz65UGJU+sonZidRboyCMk+9DclpMF7pwL4uDV4M=",
@@ -129,10 +203,10 @@
     },
     "kanaemi": {
       "inputs": {
-        "crane": "crane_3",
-        "nix-github-release": "nix-github-release_3",
-        "nixpkgs": "nixpkgs_3",
-        "rust-overlay": "rust-overlay_3"
+        "crane": "crane_5",
+        "nix-github-release": "nix-github-release_5",
+        "nixpkgs": "nixpkgs_5",
+        "rust-overlay": "rust-overlay_5"
       },
       "locked": {
         "lastModified": 1797074773,
@@ -194,6 +268,50 @@
     "nix-github-release": {
       "inputs": {
         "nixpkgs": [
+          "akasha-archive",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794643856,
+        "narHash": "sha256-pP5ElLE4o761LleQrzfX1ics0/xsS035Ku19vX5oDog=",
+        "owner": "lambdalisue",
+        "repo": "nix-github-release",
+        "rev": "5b7e3e188260ae62fa8bda9f326553358350a2ba",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lambdalisue",
+        "ref": "v0.1.3",
+        "repo": "nix-github-release",
+        "type": "github"
+      }
+    },
+    "nix-github-release_2": {
+      "inputs": {
+        "nixpkgs": [
+          "akasha-cortex",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794643856,
+        "narHash": "sha256-pP5ElLE4o761LleQrzfX1ics0/xsS035Ku19vX5oDog=",
+        "owner": "lambdalisue",
+        "repo": "nix-github-release",
+        "rev": "5b7e3e188260ae62fa8bda9f326553358350a2ba",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lambdalisue",
+        "ref": "v0.1.3",
+        "repo": "nix-github-release",
+        "type": "github"
+      }
+    },
+    "nix-github-release_3": {
+      "inputs": {
+        "nixpkgs": [
           "arto",
           "nixpkgs"
         ]
@@ -213,7 +331,7 @@
         "type": "github"
       }
     },
-    "nix-github-release_2": {
+    "nix-github-release_4": {
       "inputs": {
         "nixpkgs": [
           "cattery",
@@ -235,7 +353,7 @@
         "type": "github"
       }
     },
-    "nix-github-release_3": {
+    "nix-github-release_5": {
       "inputs": {
         "nixpkgs": [
           "kanaemi",
@@ -259,6 +377,32 @@
     },
     "nixpkgs": {
       "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.xz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1797189117,
+        "narHash": "sha256-zsKOzohNknKI3FfrbWAdSFvq2di/VyGUHtca4IMzQO8=",
+        "rev": "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1142255.39b5f66b5e5b/nixexprs.tar.xz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
         "lastModified": 1795249095,
         "narHash": "sha256-8JDgyVvWUZg5m9hNlL8Ge9aT647ng3Ukc8NPMiKNTPQ=",
         "owner": "NixOS",
@@ -273,7 +417,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_2": {
+    "nixpkgs_4": {
       "locked": {
         "lastModified": 1794386569,
         "narHash": "sha256-W60urNAgQVS8bhNWH0bQsYoiagds8m38oTDUjEOM9FE=",
@@ -286,7 +430,7 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
       }
     },
-    "nixpkgs_3": {
+    "nixpkgs_5": {
       "locked": {
         "lastModified": 1790822859,
         "narHash": "sha256-VBA0QerzzmL+4wxgtwiCdiLwLpJg2/9xOxhgO3BRJQA=",
@@ -299,7 +443,7 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
       }
     },
-    "nixpkgs_4": {
+    "nixpkgs_6": {
       "locked": {
         "lastModified": 1796878850,
         "narHash": "sha256-TlmpqH6o1ciXoNPdBIHY8RT2AiH9EOpE5wBr7PCz4eI=",
@@ -317,16 +461,62 @@
     },
     "root": {
       "inputs": {
+        "akasha-archive": "akasha-archive",
+        "akasha-cortex": "akasha-cortex",
         "arto": "arto",
         "cattery": "cattery",
         "home-manager": "home-manager",
         "kanaemi": "kanaemi",
         "mermaid-rs-renderer": "mermaid-rs-renderer",
         "nix-darwin": "nix-darwin",
-        "nixpkgs": "nixpkgs_4"
+        "nixpkgs": "nixpkgs_6"
       }
     },
     "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "akasha-archive",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797495327,
+        "narHash": "sha256-iaVY4RPGul5aSYu0UtdPH+7OBt6kWplOWlSSPeeyqc0=",
+        "ref": "refs/heads/master",
+        "rev": "d7247da512f137bc56f529511a0fea50ec0b37b3",
+        "shallow": true,
+        "type": "git",
+        "url": "https://github.com/oxalica/rust-overlay"
+      },
+      "original": {
+        "shallow": true,
+        "type": "git",
+        "url": "https://github.com/oxalica/rust-overlay"
+      }
+    },
+    "rust-overlay_2": {
+      "inputs": {
+        "nixpkgs": [
+          "akasha-cortex",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797370063,
+        "narHash": "sha256-eUN58efT6bJOnL0VUJiKC3oiAhCUe/hc82OCrCYX+/o=",
+        "ref": "refs/heads/master",
+        "rev": "e26da0b6ef2c5113ebfbfb137d1df67d9804a19b",
+        "shallow": true,
+        "type": "git",
+        "url": "https://github.com/oxalica/rust-overlay"
+      },
+      "original": {
+        "shallow": true,
+        "type": "git",
+        "url": "https://github.com/oxalica/rust-overlay"
+      }
+    },
+    "rust-overlay_3": {
       "inputs": {
         "nixpkgs": [
           "arto",
@@ -348,7 +538,7 @@
         "url": "https://github.com/oxalica/rust-overlay"
       }
     },
-    "rust-overlay_2": {
+    "rust-overlay_4": {
       "inputs": {
         "nixpkgs": [
           "cattery",
@@ -370,7 +560,7 @@
         "url": "https://github.com/oxalica/rust-overlay"
       }
     },
-    "rust-overlay_3": {
+    "rust-overlay_5": {
       "inputs": {
         "nixpkgs": [
           "kanaemi",

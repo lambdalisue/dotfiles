@@ -1,7 +1,7 @@
 ---
 name: doc-review-loop
 disable-model-invocation: true
-allowed-tools: Skill, Read, Edit, Write, Glob, Grep, Agent, Bash(deno run:*), Bash(ls:*), AskUserQuestion
+allowed-tools: Skill, Read, Edit, Write, Glob, Grep, Agent, Bash(akasha-archive:*), Bash(rg:*), Bash(ls:*), AskUserQuestion
 argument-hint: "<path-or-keyword>"
 description: Repeat /doc-review and apply its findings until the document is clean, with a per-round nitpick self-check
 ---

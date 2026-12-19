@@ -1,6 +1,6 @@
 ---
 name: ai-notes
-description: Manage AI notes in the user's notebook (~/notebook, shared with Famulen) - read existing notes, list recent documents, and write new dated documents such as specifications, implementation plans, design documents, reports and worklogs. Auto-triggers when reading from or writing to notes, specifications, or plans.
+description: Conventions for AI notes, the dated documents kept in Akasha Archive - write specifications, implementation plans, design documents, reports and worklogs, and list, find and read existing ones. Auto-triggers when reading from or writing to notes, specifications, or plans.
 ---
 
 ## What a Note Is
@@ -10,68 +10,51 @@ design, report or worklog as it stood when it was written. A note is not
 brought up to date later; when the situation moves on, write a new note and
 link the old one.
 
-Facts about the user's current state (machines, environment) and what the AI
-has learned about the user are kept elsewhere in the notebook — use the
-`ai-memory` skill for those.
+Short facts about the user and how they work are not notes: record them with
+the `akasha-cortex` skill.
 
-A note is a memo of the notebook: `~/notebook/records/memos/<id>.md`, with
-the label `ai-note`. Notes written before they moved there stay in
-`~/Compost/AI-Notes/`, read-only: never write there.
+Notes are Markdown files in the `Notes/` folder of Akasha Archive, tagged
+`ai-note`. The `akasha-archive` skill holds every operation; this one holds
+what is particular to notes. Older notes stay in `~/Compost/AI-Notes/`,
+read-only: never write there.
 
 ## Writing a Note
 
-For notebook sync, follow the **Execution permissions** section of the
-`ai-memory` skill before the first `pull` or `push`: use a separate,
-unsandboxed tool call. `notes.ts new` also writes outside the project;
-request write access if the sandbox does not allow `~/notebook`.
-
-1. Take in what others wrote:
+1. Write the request to a file in the scratchpad, as one line of JSON.
+   Build it from the finished Markdown instead of escaping it by hand:
 
    ```bash
-   ~/.agents/skills/ai-memory/notebook.ts pull
+   jq -c -n --rawfile text <note.md> --arg key "<new unique key>" \
+     '{key: $key, destination: "Notes/", text: $text}' > <request.json>
    ```
 
-   Create the note in a separate tool call:
+   The Markdown starts with this front matter, then one `# ` title, which
+   also names the file:
+
+   ```markdown
+   ---
+   kind: memo
+   date: 2026-01-31
+   tags: [ai-note, plan]
+   ---
+   # <title>
+   ```
+
+   Beside `ai-note`, tag what the note is (`plan`, `design`, `report`,
+   `worklog`, …) and whether it is `work` or `personal`. `vocabulary` lists
+   the tags already in use.
+2. Save it:
 
    ```bash
-   ~/.agents/skills/ai-notes/notes.ts new "<title>" --label <kind> --workgroup <id>
-   # => ~/notebook/records/memos/01kat3v8q4zj6m2x9r5c7w1hbn.md
+   akasha-archive save < <request.json>
    ```
 
-   `--label` and `--workgroup` may be repeated or left out. Workgroups are
-   in `~/notebook/records/workgroups.md`.
-2. Write the note under the `# ` title the file already has. Keep the
-   frontmatter and the one `# ` title.
-3. Send it, as the "Reading and sending" section of the `ai-memory` skill
-   says:
+3. Report the `relative_path`, and any `unresolved_links`.
 
-   ```bash
-   ~/.agents/skills/ai-memory/notebook.ts push -m "メモ「<title>」を足した" \
-     --author "<name> <address>" --agent "<agent>" --model "<model ID>" \
-     -- records/memos/<id>.md
-   ```
+A large set of documents is several notes: link them from the first with
+`[[<file name without .md>|<title>]]`.
 
-A note is not yet written until it is pushed. A large set of documents is
-several notes: link them from the first with
-`[[records/memos/<id>|<title>]]`.
-
-The notebook refuses a `[[…]]` that points at nothing outside code, and text
-that looks like a key or token.
-
-## Listing Notes
-
-```bash
-~/.agents/skills/ai-notes/notes.ts list
-~/.agents/skills/ai-notes/notes.ts list --limit 10
-~/.agents/skills/ai-notes/notes.ts list --limit 10 --offset 10
-```
-
-Notes in the notebook come newest first; those in `~/Compost/AI-Notes`
-follow. Each line is the full path and the title:
-
-```
-/path/to/note.md: タイトル
-```
+Never write a key, password or token into a note.
 
 ## Content Requirements
 
@@ -132,18 +115,20 @@ What the frame allows:
 Use Mermaid when it suffices; an HTML embed is for figures it cannot draw,
 not a replacement for it.
 
-## Reading Notes
+## Finding Notes
 
-1. **Take in what others wrote**: run `~/.agents/skills/ai-memory/notebook.ts pull`
-   in a separate tool call with the execution permissions specified by
-   `ai-memory`, from the first attempt. If sync is unavailable, search the
-   local copy and tell the user it may be old.
-2. **List recent notes**: `notes.ts list --limit 20`. File names are ids, so
-   find a title in this list.
-3. **Search by content**: Grep across `~/notebook/records/memos` and
-   `~/Compost/AI-Notes`.
-4. **Multi-step searches**: delegate to an Explore agent through the Agent
-   tool.
+- **By content**: `akasha-archive search` with `{"query": "…", "filters":
+  {"tag": "ai-note"}}`. Narrow it with `date_from`, `date_to` and more tags.
+- **Newest first** (macOS; the files are under iCloud Drive):
+
+  ```bash
+  rg -m1 --no-heading --with-filename -N '^date: ' \
+    ~/"Library/Mobile Documents/com~apple~CloudDocs/Akasha/Archive/Notes" |
+    sort -t: -k3 -r | head -20
+  ```
+
+  Elsewhere, `akasha-archive status` names the archive directory.
+- **Older notes**: Grep across `~/Compost/AI-Notes`.
 
 To put a note in front of the user, open it in Arto (the `open` tool of the
 Arto MCP server).
