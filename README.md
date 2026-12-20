@@ -266,16 +266,8 @@ memories, [Akasha Archive][] keeps whole documents. Nothing they hold belongs
 here. Memories pinned in Cortex reach every Claude Code session through the
 `load-pinned-memories.sh` hook; Codex reads them as `AGENTS.md` tells it to.
 
-On macOS both travel between machines through `Akasha/` in iCloud Drive.
-Archive uses it as it is. Cortex keeps its database on the machine, so connect
-each new Mac once, after `just home`:
-
-```console
-$ akasha-cortex share "$HOME/Library/Mobile Documents/com~apple~CloudDocs/Akasha/Cortex"
-$ akasha-cortex install model   # optional: semantic search
-```
-
-On Linux both stay on the machine, under `~/.local/share/akasha`.
+Where each one keeps its data, and how machines share it, is its own setting;
+their documentation says how to change it.
 
 Claude Code installs and updates the plugins by itself. Codex fetches them, and
 later versions of them, when told to:

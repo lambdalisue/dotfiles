@@ -1,7 +1,6 @@
 # What the AI Knows About the User Lives in Akasha
 
-Two commands hold it, shared by every agent and project on this machine and
-carried to the user's other machines by iCloud Drive:
+Two commands hold it, shared by every agent and project on this machine:
 
 - **Cortex** (`akasha-cortex`) — short memories: preferences, corrections,
   ways of working, and the facts that change a decision.
