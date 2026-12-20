@@ -8,10 +8,10 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797734440,
-        "narHash": "sha256-oPP47OVBfZCeWqeoVpUv5c/mEev1Jk+P2a0lyiLl9Dw=",
+        "lastModified": 1797759856,
+        "narHash": "sha256-Vwcd3h+QlRTueOH7QMpXJF8Ivp9jGG1LGSPpSCbGNMs=",
         "ref": "refs/heads/main",
-        "rev": "bf82f2ee94292467d47d28f8d6ce9a4c9953a175",
+        "rev": "3f9d83e0355c600a3c5ba722b5e1753263a824d2",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/akasha-app/akasha-archive"
@@ -30,10 +30,10 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1797734050,
-        "narHash": "sha256-Iax5eMoEGHKGbJb5yAAOXrPy2IfW1hlUyR/XAV1X6UQ=",
+        "lastModified": 1797759849,
+        "narHash": "sha256-FUPBtVEBCkC6YtdDFUDqyLkYslLeYAqStHpnAgGfdRk=",
         "ref": "refs/heads/main",
-        "rev": "5cd0a382063a28defad3ebadc8c300a3aefd665a",
+        "rev": "9911694c4ada6a277f1819d257710505a48bb6c6",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/akasha-app/akasha-cortex"
