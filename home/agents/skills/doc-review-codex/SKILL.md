@@ -1,17 +1,16 @@
 ---
 name: doc-review-codex
-allowed-tools: Bash(codex exec:*), Bash(akasha-archive:*), Bash(rg:*), Bash(ls:*), Bash(wc:*), Read, Glob, Grep, Edit, Write, AskUserQuestion
+allowed-tools: Bash(codex exec:*), Bash(rg:*), Bash(ls:*), Bash(wc:*), Read, Glob, Grep, Edit, Write, AskUserQuestion
 argument-hint: "<path-or-keyword> [--fix]"
-description: Documentation review using OpenAI Codex CLI — Akasha Archive documents, Slite notes, plans, and specifications; --fix applies the findings to the document
+description: Documentation review using OpenAI Codex CLI — design documents, Slite notes, plans, and specifications; --fix applies the findings to the document
 ---
 
 ## Arguments
 
 `$ARGUMENTS` = `{path-or-keyword} [--fix]`
 
-- **File path**: Direct path to a document to review (e.g., a note in Akasha Archive)
+- **File path**: Direct path to a document to review
 - **Keyword**: Search term to find documents to review (e.g., "auth design", "proxy")
-- **"latest"**: Review the most recent document in Akasha Archive
 - `--fix` (optional flag): After reporting, verify and apply the findings to the
   document (see Step 5). Without it the skill is read-only. Same meaning as the
   bundled `/code-review --fix`.
@@ -78,7 +77,7 @@ codex exec --sandbox read-only "PROMPT" 2>&1
 - `--sandbox read-only` **does** permit reading paths outside the working
   directory. Codex sometimes claims otherwise without trying, so the prompt must
   instruct it to actually attempt the read
-- Archive filenames routinely contain spaces and Japanese characters. The path sits
+- Document filenames routinely contain spaces and Japanese characters. The path sits
   inside the prompt string, so the outer shell is fine, but tell codex to quote the
   path in any command it runs
 - Do NOT pipe stdin or construct complex shell escapes — just pass a clear prompt
@@ -91,16 +90,8 @@ codex exec --sandbox read-only "PROMPT" 2>&1
 Based on the argument:
 
 1. **File path**: use it directly
-2. **"latest"**: Take the document with the newest `date` in Akasha Archive.
-   `akasha-archive status` gives it as `archive_dir`; `search` does not sort
-   by date, so list the dates directly:
-
-   ```bash
-   rg -m1 --no-heading --with-filename -N '^date: ' -g '*.md' "<archive_dir>" | sort -t: -k3 -r | head
-   ```
-
-3. **Keyword**: Search for matching documents:
-   - Use `akasha-archive search`
+2. **Keyword**: Search for matching documents:
+   - Search the current directory with Glob and Grep
    - If multiple match, list them and ask the user to choose (AskUserQuestion)
 
 Resolve to an **absolute path** (expand `~`). If the document cannot be found,

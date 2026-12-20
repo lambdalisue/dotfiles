@@ -1,15 +1,15 @@
 ---
 name: doc-review-loop
 disable-model-invocation: true
-allowed-tools: Skill, Read, Edit, Write, Glob, Grep, Agent, Bash(akasha-archive:*), Bash(rg:*), Bash(ls:*), AskUserQuestion
+allowed-tools: Skill, Read, Edit, Write, Glob, Grep, Agent, Bash(rg:*), Bash(ls:*), AskUserQuestion
 argument-hint: "<path-or-keyword>"
 description: Repeat /doc-review and apply its findings until the document is clean, with a per-round nitpick self-check
 ---
 
 ## Arguments
 
-`$ARGUMENTS` = `{path-or-keyword}` — same forms as `/doc-review`: a file path, a
-search keyword, or `latest`.
+`$ARGUMENTS` = `{path-or-keyword}` — same forms as `/doc-review`: a file path or
+a search keyword.
 
 For the codex-based reviewer instead, use `/doc-review-codex-loop`. For code, use
 `/code-review-loop` or `/code-review-codex-loop`.
