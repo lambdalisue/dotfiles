@@ -1,8 +1,5 @@
 {
-  config,
-  lib,
   pkgs,
-  isDarwin,
   mmdr,
   akasha,
   ...
@@ -10,21 +7,7 @@
 let
   inherit (pkgs.stdenv.hostPlatform) system;
   akasha-cortex = akasha.akasha-cortex.packages.${system}.default;
-  archive = akasha.akasha-archive.packages.${system}.default;
-  # On macOS the documents live in iCloud Drive, which carries them between
-  # machines. A wrapper says so rather than a session variable, because a
-  # GUI-launched agent never sees the shell's. A caller that names its own
-  # archive or data directory (a trial, a test) keeps it.
-  akasha-archive =
-    if isDarwin then
-      pkgs.writeShellScriptBin "akasha-archive" ''
-        if [ -z "''${AKASHA_ARCHIVE:-}" ] && [ -z "''${AKASHA_DATA:-}" ]; then
-          export AKASHA_ARCHIVE=${lib.escapeShellArg "${config.home.homeDirectory}/Library/Mobile Documents/com~apple~CloudDocs/Akasha/Archive"}
-        fi
-        exec ${lib.getExe archive} "$@"
-      ''
-    else
-      archive;
+  akasha-archive = akasha.akasha-archive.packages.${system}.default;
 in
 {
   # git, git-lfs, jujutsu: managed in git.nix
