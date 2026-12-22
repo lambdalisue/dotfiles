@@ -8,10 +8,10 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797759856,
-        "narHash": "sha256-Vwcd3h+QlRTueOH7QMpXJF8Ivp9jGG1LGSPpSCbGNMs=",
+        "lastModified": 1797898781,
+        "narHash": "sha256-n+rlfCPm5anU607ZK1zCnrpAoW3tT7LOO3hAxQodi3I=",
         "ref": "refs/heads/main",
-        "rev": "3f9d83e0355c600a3c5ba722b5e1753263a824d2",
+        "rev": "7cf76d9932de5fba56164ffd970c9c2249c5519e",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/akasha-app/akasha-archive"
