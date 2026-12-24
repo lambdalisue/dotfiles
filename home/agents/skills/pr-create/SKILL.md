@@ -1,6 +1,7 @@
 ---
 name: pr-create
 allowed-tools: Bash(jj log:*), Bash(jj diff:*), Bash(jj st:*), Bash(jj bookmark list:*), Bash(jj git push:*), Bash(git ls-remote:*), Bash(gh as:*)
+argument-hint: "[--draft]"
 description: Create a pull request with title and body based on the changes under the current jj bookmark, pushing that bookmark first when the remote lacks it
 ---
 
@@ -13,8 +14,9 @@ either.
 The model may invoke this skill too, but only when the user asked for a pull
 request in the current message, in any wording (`/pr-create` written
 mid-sentence, "PR を作って", "push して PR にして"). That request stands in for
-the slash command. Never invoke it on your own initiative because the work
-looks finished.
+the slash command. `/ship`, including when the finish-with-pr rule starts it,
+counts as such a request. Otherwise never invoke it on your own initiative
+because the work looks finished.
 
 **Self-contained**: this skill reads jj, pushes, and runs `gh as -q gh pr create`
 directly from the top-level session. Do NOT spawn a subagent.
@@ -92,5 +94,6 @@ directly from the top-level session. Do NOT spawn a subagent.
 4. **Create** — write the body to a scratchpad file with the Write tool, then
    `gh as -q gh pr create --head <bookmark> --base <trunk branch> --title "<title>" --body-file <file>`.
    The trunk branch is the name in `jj log --no-graph -r 'trunk()' -T 'remote_bookmarks.map(|b| b.name()).join(" ")'`.
+   Add `--draft` when the skill was invoked with it.
    Do NOT ask for approval. NEVER pass `--push`. Present the PR URL to the
    user, and say which bookmark was pushed, if any.

@@ -9,7 +9,7 @@ description: Update the title and body of an existing pull request
 
 The user invoking `/pr-update` IS the explicit intent to update the PR — do NOT ask for approval.
 
-The model may invoke this skill too, but only when the user asked to update a pull request's title or body in the current message, in any wording (`/pr-update` written mid-sentence, "PR の説明を更新して"). That request stands in for the slash command. Never invoke it on your own initiative because the PR looks stale.
+The model may invoke this skill too, but only when the user asked to update a pull request's title or body in the current message, in any wording (`/pr-update` written mid-sentence, "PR の説明を更新して"). That request stands in for the slash command. `/ship`, including when the finish-with-pr rule starts it, counts as such a request. Otherwise never invoke it on your own initiative because the PR looks stale.
 
 ## Context
 
