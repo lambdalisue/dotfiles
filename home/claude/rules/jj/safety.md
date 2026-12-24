@@ -7,7 +7,8 @@ Describing and splitting the change you are working on is part of editing (see
 the user asked for it in the current message, or through a skill the user
 invoked:
 
-- **Pushing**: `jj git push` in any form. Never push on your own initiative.
+- **Pushing**: `jj git push` in any form. The one standing exception is the
+  finished work's own bookmark under `jj/finish-with-pr.md`.
 - **Rewriting other changes**: `jj squash --into`, `jj absorb`, `jj rebase`,
   `jj describe -r`, `jj abandon` aimed at changes other than `@`. The
   `jj-commit`, `jj-reword`, `jj-rebase`, and `jj-resolve` skills are the
