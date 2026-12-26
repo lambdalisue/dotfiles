@@ -21,7 +21,7 @@ jobs:
     # A real build needs a macOS runner.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: test agent state migration
         run: python3 -m unittest discover -s scripts/tests -v
