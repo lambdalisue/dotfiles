@@ -7,10 +7,8 @@ Shared by every agent and project on this machine:
 - **Archive** (`akasha-archive`): whole documents — contracts, holdings, people
   and companies, dated plans and reports.
 
-Their lookup keys differ, and a wrong key fails with `malformed_request`:
-
 ```sh
-echo '{"cue":"<words>","limit":8}' | akasha-cortex recall
+echo '{"query":"<words>","limit":8}' | akasha-cortex recall
 echo '{"query":"<words>","limit":8}' | akasha-archive search
 ```
 

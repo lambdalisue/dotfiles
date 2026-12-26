@@ -30,10 +30,10 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1797759849,
-        "narHash": "sha256-FUPBtVEBCkC6YtdDFUDqyLkYslLeYAqStHpnAgGfdRk=",
+        "lastModified": 1798258118,
+        "narHash": "sha256-wbYhPLwICV+y6FnhA+TR/tVbhNq6dTHyJVkj80MWyoY=",
         "ref": "refs/heads/main",
-        "rev": "9911694c4ada6a277f1819d257710505a48bb6c6",
+        "rev": "d21d75a570424f81cb8592b07ee67df9f687fcff",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/akasha-app/akasha-cortex"
