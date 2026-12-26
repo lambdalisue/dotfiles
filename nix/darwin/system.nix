@@ -21,8 +21,10 @@
     # Dock
     dock = {
       autohide = true;
+      mru-spaces = false;
       show-recents = false;
       tilesize = 48;
+      wvous-br-corner = 14; # Quick Note
 
       # Pinned apps (left side). This list is authoritative: nix-darwin rebuilds
       # the Dock's app section from it, so anything added by hand is dropped on
