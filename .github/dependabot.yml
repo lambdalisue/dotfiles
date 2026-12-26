@@ -1,0 +1,17 @@
+# The flake's inputs are left out: `just update` moves them together with the
+# desktop apps' release tags.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Adopt a release only after it has been public for a week, so a
+    # compromised or yanked release is usually caught upstream first.
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        update-types: [minor, patch]
