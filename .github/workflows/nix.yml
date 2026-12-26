@@ -26,7 +26,7 @@ jobs:
       - name: test agent state migration
         run: python3 -m unittest discover -s scripts/tests -v
 
-      - uses: cachix/install-nix-action@v30
+      - uses: cachix/install-nix-action@v32
         with:
           extra_nix_config: |
             experimental-features = nix-command flakes
