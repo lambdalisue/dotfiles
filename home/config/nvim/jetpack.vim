@@ -17,6 +17,7 @@ function! s:init() abort
   call jetpack#add('lambdalisue/vim-fern-mapping-project-top')
   call jetpack#add('lambdalisue/vim-fern-renderer-nerdfont')
   call jetpack#add('lambdalisue/vim-file-protocol')
+  call jetpack#add('lambdalisue/vim-gin')
   call jetpack#add('lambdalisue/vim-glyph-palette')
   call jetpack#add('lambdalisue/vim-guise')
   call jetpack#add('lambdalisue/vim-http-protocol')
