@@ -76,6 +76,8 @@
       "neovide-app"
       "obsidian"
       "ollama-app"
+      # Fully qualified: paneleter lives in lambdalisue/tap, not homebrew/cask.
+      "lambdalisue/tap/paneleter"
       # Parallels is intentionally NOT declared here: its cask postflight runs
       # `sudo inittool init`, which needs interactive authentication. During
       # nix-darwin activation `brew bundle` runs non-interactively with no tty
