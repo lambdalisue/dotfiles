@@ -186,6 +186,15 @@
     "vitro@vitro" = true;
     "akasha-cortex@akasha-cortex" = true;
     "akasha-archive@akasha-archive" = true;
+    # Plugins enabled on the claude.ai account load here too. These stay on
+    # there; in the terminal they went unused while every session paid for
+    # their skill descriptions and the servers they try to connect to.
+    "cowork-plugin-management@synced" = false;
+    "data@synced" = false;
+    "design@synced" = false;
+    "engineering@synced" = false;
+    "pdf-viewer@synced" = false;
+    "productivity@synced" = false;
   };
   extraKnownMarketplaces = {
     gh-as = {
@@ -242,6 +251,10 @@
       autoUpdate = true;
     };
   };
+  # A connector stays available on claude.ai when it is denied here.
+  deniedMcpServers = [
+    { serverName = "claude.ai Sentry"; }
+  ];
   pluginConfigs = {
     "agents-md@builtin" = {
       options = {
