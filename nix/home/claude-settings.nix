@@ -88,6 +88,8 @@
       "productionresultssa*.blob.core.windows.net"
       # The flake registry that `nix shell nixpkgs#…` resolves through.
       "channels.nixos.org"
+      # Flakes that pin nixpkgs to a channel release's nixexprs tarball.
+      "releases.nixos.org"
       # codex signed in with ChatGPT calls its model API here; the codex
       # review skills run it sandboxed.
       "chatgpt.com"
