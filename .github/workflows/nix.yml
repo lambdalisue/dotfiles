@@ -1,9 +1,9 @@
 name: nix
 
-# Validate the flake on every push/PR: evaluate every darwin configuration
+# Validate the flake on every push/PR, on Linux: evaluate every darwin configuration
 # (catches eval errors, including on the private host, without fetching from
-# its private cache) and fully build the generic `default` configuration
-# (which uses only public caches, so it needs no secrets).
+# its private cache) and dry-run the build of the generic `default`
+# configuration (which uses only public caches, so it needs no secrets).
 on:
   push:
     branches: [main]
@@ -16,8 +16,10 @@ concurrency:
 
 jobs:
   check:
-    # Apple Silicon runner so the aarch64-darwin configurations build natively.
-    runs-on: macos-15
+    # Nothing here builds a darwin derivation: evaluating one and asking the
+    # caches for its closure work on any system, and macOS runners are scarce.
+    # A real build needs a macOS runner.
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
