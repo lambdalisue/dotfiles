@@ -28,13 +28,13 @@
     # Formulae that are macOS-specific or not available in nixpkgs
     brews = [
       "ccusage"
-      # Fully qualified: cclens lives in lambdalisue/cclens, not homebrew/core.
-      "lambdalisue/cclens/cclens"
+      # Fully qualified: cclens lives in lambdalisue/tap, not homebrew/core.
+      "lambdalisue/tap/cclens"
       # Not the vitro flake: its Cargo.toml carries a 0.0.0 placeholder that
       # only the release workflow stamps from the tag, so a flake build reports
       # `vitro 0.0.0`. The tap ships the stamped release binaries and pulls in
       # the QEMU that vitro finds on PATH.
-      "lambdalisue/vitro/vitro"
+      "lambdalisue/tap/vitro"
       # vitro delegates macOS guests to lume; the formula only pulls in QEMU.
       "lume"
       # Kept on Homebrew (not Nix) for the g-prefixed GNU tools (gtimeout, etc.)
@@ -55,8 +55,8 @@
       # Fully qualified: arto lives in arto-app/tap, not homebrew/cask.
       "arto-app/tap/arto"
       "brave-browser"
-      # Fully qualified: cattery lives in lambdalisue/cattery, not homebrew/cask.
-      "lambdalisue/cattery/cattery"
+      # Fully qualified: cattery lives in lambdalisue/tap, not homebrew/cask.
+      "lambdalisue/tap/cattery"
       "chatgpt"
       "claude"
       "claude-code@latest"
