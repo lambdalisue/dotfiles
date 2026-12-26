@@ -1,41 +1,18 @@
-# Model Selection for Subagents (Task-Type Tiering)
+# Model Selection for Subagents
 
-The main session (orchestrator) runs on the model configured via
-`model` in `settings.json`.
+Pass `model` explicitly when spawning a subagent (Agent tool, Workflow
+`agent()`), and pin it in the frontmatter of custom agents:
 
-Subagents without an explicit `model` (Explore, Plan, general-purpose,
-claude) inherit the main-loop model. (`fork` also inherits, but it is
-not pinnable — forks always run on the parent model and a `model`
-param is ignored, so it is exempt from this rule and from the hook
-below.) To keep the main-loop tier reserved
-for orchestration and truly hard work, pass `model` explicitly
-when spawning subagents (Agent tool `model` param, Workflow `agent()`
-opts):
+| Task | Model |
+| --- | --- |
+| Investigation, planning, implementation | `opus` |
+| Routine multi-step work: summaries, checklists, conflict resolution | `sonnet` |
+| Single-purpose mechanical work | `haiku` |
+| Ultra-hard investigation | `fable`, only when the user asks for it or a lower tier got stuck, and for that task only |
 
-| Task type | Model | Notes |
-| --- | --- | --- |
-| Ultra-hard investigation | `fable` | Only when the user explicitly asks for this tier, or when a lower-tier agent got stuck / made no progress |
-| Investigation / research | `opus` | Explore, Plan, general-purpose — codebase exploration, planning, root-cause analysis |
-| Implementation | `opus` | code-writer already pins `model: opus` in frontmatter |
-| Routine todo-style multi-step tasks | `sonnet` | Summaries, checklist execution, conflict resolution (jj-resolve) |
-| Trivial mechanical tasks | `haiku` | Single-purpose mechanical work |
+`enforce-subagent-model.sh` fills in `opus` for a built-in agent without a
+model; it does not cover Workflow. A `fork` always runs on the parent's model.
 
-Custom agents in `~/.claude/agents/` pin their tier via `model:`
-frontmatter — keep new agent definitions consistent with this table.
-
-Enforcement: the built-in-agent case is enforced mechanically by the
-`enforce-subagent-model.sh` PreToolUse hook — a built-in subagent
-(Explore, Plan, general-purpose, claude) spawned without `model` gets
-`model: opus` injected. Explicit `model`
-values (including fable escalation) pass through untouched. Workflow
-`agent()` calls are not covered by the hook; follow this table there.
-
-Do not force delegation to subagents just to satisfy this tiering.
-Delegate when it genuinely helps (broad searches, parallel fan-out,
-isolation); serial delegation of small tasks adds latency and loses
-conversation context for no benefit.
-
-Escalation is per-task, not sticky: when an agent stalls at its
-assigned tier, re-spawn that specific task at the ultra-hard tier from
-the table above; do not keep using the escalated model for subsequent
-unrelated tasks.
+Delegate when it helps (broad searches, parallel work, isolation), not to
+satisfy this table: handing off small tasks one by one adds latency and loses
+context.

@@ -1,112 +1,37 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Personal dotfiles managed with Nix flakes: **nix-darwin** for the macOS system
+layer, and **home-manager**, standalone on every OS, for the user environment
+(macOS on Apple Silicon, and Linux). The repository is public.
 
-## Repository Overview
-
-This is a personal dotfiles repository managed with **nix-darwin** and **home-manager** using Nix flakes. It provides declarative, reproducible system configuration for macOS (Apple Silicon), plus a standalone home-manager configuration for Linux (`aarch64-linux` / `x86_64-linux`) that shares the same `nix/home` modules.
-
-## Development Commands
-
-### Core Tasks
-
-The user environment (home-manager) is **standalone on every OS** and the macOS
-system layer (nix-darwin) is separate. `just switch` runs both, so day-to-day
-activation is one command per machine:
+## Commands
 
 ```bash
-# Activate everything for this machine (system on macOS + home-manager)
-just switch
-
-# Preview without activating
-just build
-
-# Update desktop app release tags and all flake inputs
-just update
+just switch   # activate everything on this machine: home-manager, then nix-darwin (needs root)
+just home     # activate home-manager only, no root
+just build    # build without activating
+just update   # update desktop app release tags and all flake inputs
 ```
 
-`just` auto-selects the home-manager target from the host architecture
-(`aarch64-darwin`, `x86_64-linux`, …). Override the nix-darwin role — `default`
-(public caches) or `private` (adds the attmcojp cachix, needs
-`~/.config/nix/netrc`) — with `just role=private switch`.
+`just` picks the home-manager target from the host architecture. The nix-darwin
+role is `default`, or `private` for the attmcojp cachix (needs
+`~/.config/nix/netrc`): `just role=private switch`. On Linux the distro owns the
+system, so only the home-manager step runs.
 
-The individual commands `just switch` wraps:
+## Where a change goes
 
-```bash
-# macOS system layer (nix-darwin), role-selected, needs root
-sudo darwin-rebuild switch --flake .#default
+| Change | File |
+| --- | --- |
+| Dotfile | Under `home/`, linked from `nix/home/files.nix` with `link "${dotfilesDir}/home/…"` |
+| CLI tool | `nix/home/packages.nix` |
+| GUI app (cask) or macOS-only formula | `nix/darwin/homebrew.nix` |
+| The user's own desktop apps on Linux | `nix/home/desktop-apps.nix` (Homebrew casks on macOS) |
+| macOS defaults (Dock, Finder, keyboard) | `nix/darwin/system.nix` |
+| Claude Code `settings.json` | `nix/home/claude-settings.nix` |
+| Claude Code and Codex wiring, Codex settings | `nix/home/coding-agents.nix` |
+| Global Claude Code instructions, rules, hooks, agents | `home/claude/` |
+| Skills shared by Claude Code and Codex | `home/agents/skills/` |
 
-# User environment (home-manager), architecture-selected, no root
-home-manager switch --flake .#aarch64-darwin   # Apple Silicon macOS
-home-manager switch --flake .#x86_64-linux     # Fedora etc.
-```
-
-On **Linux** there is no nix-darwin (the distro owns the system); only the
-home-manager step runs. macOS-only pieces (Homebrew, system defaults, and the
-Darwin-gated home entries like ssh) are excluded
-automatically off macOS. The user's own desktop apps (Cattery, Arto, Kanaemi),
-Homebrew casks on macOS, come from their flakes on Linux instead
-(`nix/home/desktop-apps.nix`).
-
-## Architecture
-
-### Nix Flake Structure
-
-```
-flake.nix                    # Flake entry point (inputs, outputs)
-nix/
-  darwin/
-    default.nix              # nix-darwin configuration (nix settings, users)
-    system.nix               # macOS system preferences (Dock, Finder, etc.)
-    homebrew.nix             # Declarative Homebrew cask/formula management
-  home/
-    default.nix              # home-manager entry point
-    packages.nix             # Nix-managed CLI packages
-    files.nix                # Dotfile symlinks (xdg.configFile, home.file)
-    shell.nix                # Zsh and direnv configuration
-    git.nix                  # Git and git-lfs configuration
-home/                        # Raw dotfiles (symlinked by home-manager)
-```
-
-### Configuration Approach
-
-- **Raw symlink strategy**: Existing config files in `home/` are symlinked as-is via `xdg.configFile` and `home.file` in `nix/home/files.nix`
-- **Packages**: CLI tools managed by Nix in `nix/home/packages.nix`; GUI apps managed by Homebrew in `nix/darwin/homebrew.nix`
-- **System settings**: macOS defaults (Dock, Finder, trackpad, etc.) in `nix/darwin/system.nix`
-
-### Directory Structure
-
-- `home/` - Contains all dotfiles to be linked to home directory
-  - `home/config/` - XDG config directory contents (-> `~/.config/`)
-  - `home/claude/` - Claude Code configuration (-> `~/.claude/`)
-  - `home/local/` - Local binaries and scripts
-- `nix/darwin/` - nix-darwin system-level configuration
-- `nix/home/` - home-manager user-level configuration
-
-### Key Configuration Areas
-
-The repository primarily manages configurations for:
-
-- **Neovim**: Extensive Vim/Neovim configuration in `home/config/nvim/`
-- **Shell**: Zsh configuration in `home/config/zsh/` and `home/zshenv`
-- **Claude Code**: Rules, skills, commands, and agents in `home/claude/`
-
-## Making Changes
-
-### Adding New Dotfiles
-
-1. Add the file/directory to the `home/` directory structure
-2. Add a symlink entry in `nix/home/files.nix`:
-   - XDG config files: `xdg.configFile."name".source = ../../home/config/name;`
-   - Home directory files: `home.file.".name".source = ../../home/name;`
-3. Run `just switch` to apply (dotfile symlinks are home-manager-managed)
-
-### Adding Packages
-
-- **CLI tools**: Add to `home.packages` in `nix/home/packages.nix`
-- **GUI apps (casks)**: Add to `homebrew.casks` in `nix/darwin/homebrew.nix`
-- **macOS-specific formulae**: Add to `homebrew.brews` in `nix/darwin/homebrew.nix`
-
-### Modifying System Preferences
-
-Edit `nix/darwin/system.nix` to change macOS defaults (Dock, Finder, keyboard, etc.).
+Links point into this checkout, so editing a linked file takes effect at once.
+Run `just home` only when the set of links, packages or settings changes; a new
+file must be tracked by Git first, because a flake sees only tracked files.
