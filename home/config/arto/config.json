@@ -98,29 +98,6 @@
   },
   "lenses": [
     {
-      "id": "translate",
-      "label": "Translate English ⇄ Japanese",
-      "display": "page",
-      "agent": "codex",
-      "model": "gpt-5.6-luna",
-      "prompt": "Translate the text between English and Japanese, deciding by the language each part is written in: English into Japanese, Japanese into English, and any other language into Japanese. Keep its structure exactly — HTMLs, frontmatter, headings, lists, tables, alerts, code blocks, math, links, and the blank lines between blocks — and translate the prose only: leave code, URLs, HTML tags, identifiers and frontmatter keys as they are. Write the translated document and nothing else.",
-      "context": 2,
-      "concurrency": 4,
-      "timeoutSeconds": 300,
-      "shortcut": "Ctrl+Alt+t"
-    },
-    {
-      "id": "translate-beside",
-      "label": "English ⇄ Japanese beside each block",
-      "display": "annotate",
-      "agent": "claude",
-      "model": "sonnet",
-      "prompt": "Translate <text> between English and Japanese, by the language it is written in: English into Japanese, Japanese into English, and any other language into Japanese. Use <before> and <after> only as context and do not translate them. If <text> is code, answer with exactly <nothing/>. Otherwise write the translation and nothing else.",
-      "context": 1,
-      "concurrency": 4,
-      "timeoutSeconds": 300
-    },
-    {
       "id": "summarize",
       "label": "Summarize",
       "display": "popover",
@@ -184,16 +161,14 @@
       "shortcut": "Ctrl+Alt+b"
     },
     {
-      "id": "translate-local",
-      "label": "日本語に翻訳",
+      "id": "translate-2",
+      "label": "Translate Japanese ⇄ English",
       "display": "page",
+      "agent": "builtin",
       "translation": {
-        "model": "plamo-3-translate-0.8b",
-        "direction": {
-          "from": "auto",
-          "to": "ja"
-        }
+        "direction": "ja-en"
       },
+      "model": "plamo-3-translate-0.8b",
       "context": 0,
       "concurrency": 1,
       "timeoutSeconds": 300
