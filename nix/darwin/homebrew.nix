@@ -67,6 +67,7 @@
       "claude-code@latest"
       "cleanshot"
       "discord"
+      "floe"
       "google-chrome"
       "gpg-suite"
       # Fully qualified: kanaemi lives in kanaemi-app/tap, not homebrew/cask.
@@ -81,7 +82,6 @@
       # (and Touch ID cannot reach that nested context), so the install aborts
       # with "a terminal is required to read the password". Install it by hand
       # instead: `brew install --cask parallels`.
-      "raycast"
       # Slack is intentionally NOT declared here: the MDM agent (Iru) installs
       # it as a root-owned bundle, which Homebrew cannot manage alongside it.
       "spotify"

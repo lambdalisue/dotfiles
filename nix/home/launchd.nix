@@ -6,14 +6,14 @@
   launchd.agents = {
     # Launcher / hotkey app. `open -g` starts it in the background so it does
     # not steal focus at login (it lives in the menu bar).
-    raycast = {
+    floe = {
       enable = true;
       config = {
         ProgramArguments = [
           "/usr/bin/open"
           "-g"
           "-a"
-          "Raycast"
+          "Floe"
         ];
         RunAtLoad = true;
       };
