@@ -12,13 +12,24 @@
 let
   prefix = "/home/linuxbrew/.linuxbrew";
 
+  taps = [
+    "akasha-app/tap"
+  ];
+
   brews = [
+    # Pulls in akasha-cortex, akasha-archive and akasha-gate.
+    "akasha-app/tap/akasha"
     # Not nixpkgs: Homebrew ships new releases well before nixpkgs-unstable.
     "neovim"
   ];
 
+  # The whole tap is trusted, not just the formula: Homebrew refuses to load a
+  # dependency from an untrusted tap.
   brewfile = pkgs.writeText "Brewfile" (
     lib.concatMapStrings (name: ''
+      tap "${name}", trusted: true
+    '') taps
+    + lib.concatMapStrings (name: ''
       brew "${name}"
     '') brews
   );

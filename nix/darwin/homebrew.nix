@@ -27,6 +27,9 @@
 
     # Formulae that are macOS-specific or not available in nixpkgs
     brews = [
+      # Pulls in akasha-cortex, akasha-archive and akasha-gate. Linux takes it
+      # from Homebrew too (nix/home/linuxbrew.nix).
+      "akasha-app/tap/akasha"
       "ccusage"
       # Fully qualified: cclens lives in lambdalisue/tap, not homebrew/core.
       "lambdalisue/tap/cclens"

@@ -5,8 +5,13 @@
 
 set -uo pipefail
 
-# A GUI-launched Claude Code does not have the home-manager profile on PATH.
-PATH="$PATH:$HOME/.nix-profile/bin:/etc/profiles/per-user/${USER:-$(id -un)}/bin"
+# A GUI-launched Claude Code does not have Homebrew on PATH.
+if [[ "$(uname)" == Darwin ]]; then
+    default_prefix=/opt/homebrew
+else
+    default_prefix=/home/linuxbrew/.linuxbrew
+fi
+PATH="$PATH:${HOMEBREW_PREFIX:-$default_prefix}/bin"
 
 fail() {
     echo "The pinned memories in Akasha Cortex could not be loaded: $1"

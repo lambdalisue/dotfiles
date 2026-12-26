@@ -1,14 +1,8 @@
 {
   pkgs,
   mmdr,
-  akasha,
   ...
 }:
-let
-  inherit (pkgs.stdenv.hostPlatform) system;
-  akasha-cortex = akasha.akasha-cortex.packages.${system}.default;
-  akasha-archive = akasha.akasha-archive.packages.${system}.default;
-in
 {
   # git, git-lfs, jujutsu: managed in git.nix
   # cacert: deliberately absent — the Nix installer already puts nss-cacert in
@@ -19,8 +13,6 @@ in
   # gh: managed in gh.nix via programs.gh
   # direnv, fzf: managed in shell.nix via programs.* modules
   home.packages = with pkgs; [
-    akasha-archive
-    akasha-cortex
     _1password-cli  # the `op` command; the desktop app is installed by hand
     awscli2  # the `aws` command
     bash

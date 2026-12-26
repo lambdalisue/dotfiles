@@ -9,6 +9,8 @@
 # formula and cask it ships). Adding a tap here therefore both installs it and
 # trusts it, in the activation and interactive `brew` contexts alike.
 [
+  # Akasha is distributed only from its own tap, not homebrew/core.
+  "akasha-app/tap"
   "k1low/tap"
   # Adroit is distributed only from its author's tap, not homebrew/cask.
   "adroit-app/tap"

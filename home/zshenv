@@ -6,6 +6,15 @@ export XDG_CONFIG_HOME=${XDG_CONFIG_HOME:-$HOME/.config}
 export XDG_CACHE_HOME=${XDG_CACHE_HOME:-$HOME/.cache}
 export ZDOTDIR=${XDG_CONFIG_HOME}/zsh
 
+# nix-darwin's /etc/zshenv rebuilds PATH without Homebrew, and path.zsh is read
+# by interactive shells only: a command an agent runs from a GUI app would not
+# find akasha-cortex. Appended, so path.zsh still decides the order.
+typeset -U path
+path+=(
+  /opt/homebrew/bin(N-/)
+  /home/linuxbrew/.linuxbrew/bin(N-/)
+)
+
 # nixpkgs' OpenSSL carries no CA bundle: it verifies against
 # NIX_SSL_CERT_FILE, falling back to /etc/ssl/certs/ca-certificates.crt.
 # Distributions that keep the bundle elsewhere (Fedora 44 extracts it under

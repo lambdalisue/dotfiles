@@ -9,7 +9,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 hook="$here/load-pinned-memories.sh"
 home=$(mktemp -d)
 trap 'rm -rf "$home"' EXIT
-bin="$home/.nix-profile/bin"
+bin="$home/homebrew/bin"
 mkdir -p "$bin"
 jq_dir=$(dirname "$(command -v jq)")
 fail=0
@@ -28,8 +28,9 @@ STUB
 
 check() {
     local name="$1" want="$2" out
-    # Only the stand-in's profile directory may supply akasha-cortex.
-    out=$(echo '{}' | env -i HOME="$home" USER=nobody PATH="/usr/bin:/bin:$jq_stub" "$hook")
+    # Only the stand-in's Homebrew prefix may supply akasha-cortex.
+    out=$(echo '{}' | env -i HOME="$home" USER=nobody HOMEBREW_PREFIX="$home/homebrew" \
+        PATH="/usr/bin:/bin:$jq_stub" "$hook")
     local status=$?
     if [[ $status != 0 ]] || { [[ -n "$want" ]] && [[ "$out" != *"$want"* ]]; } ||
         { [[ -z "$want" ]] && [[ -n "$out" ]]; }; then
