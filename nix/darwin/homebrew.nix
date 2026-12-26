@@ -58,6 +58,8 @@
       # Fully qualified: arto lives in arto-app/tap, not homebrew/cask.
       "arto-app/tap/arto"
       "brave-browser"
+      # Fully qualified: calendrop lives in calendrop-app/tap, not homebrew/cask.
+      "calendrop-app/tap/calendrop"
       # Fully qualified: cattery lives in lambdalisue/tap, not homebrew/cask.
       "lambdalisue/tap/cattery"
       "chatgpt"

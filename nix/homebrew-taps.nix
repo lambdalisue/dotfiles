@@ -16,8 +16,10 @@
   "adroit-app/tap"
   # Arto is distributed only from its author's tap, not homebrew/cask.
   "arto-app/tap"
+  # Calendrop is distributed only from its author's tap, not homebrew/cask.
+  "calendrop-app/tap"
   # Kanaemi (Japanese IME) is distributed only from its author's tap.
   "kanaemi-app/tap"
-  # Cattery, cclens and vitro are distributed only from their author's tap.
+  # Cattery, cclens, Paneleter and vitro are distributed only from their author's tap.
   "lambdalisue/tap"
 ]
