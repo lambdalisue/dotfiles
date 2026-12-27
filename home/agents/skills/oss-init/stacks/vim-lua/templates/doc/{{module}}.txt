@@ -1,0 +1,32 @@
+*{{module}}.txt*	{{description}}
+
+Author:  Alisue <lambdalisue@gmail.com>
+License: MIT License (See LICENSE)
+
+=============================================================================
+CONTENTS					*{{module}}-contents*
+
+INTRODUCTION			|{{module}}-introduction|
+REQUIREMENTS			|{{module}}-requirements|
+USAGE				|{{module}}-usage|
+INTERFACE			|{{module}}-interface|
+
+=============================================================================
+INTRODUCTION					*{{module}}-introduction*
+
+
+=============================================================================
+REQUIREMENTS					*{{module}}-requirements*
+
+Neovim, or Vim built with |+lua|.
+
+=============================================================================
+USAGE						*{{module}}-usage*
+
+
+=============================================================================
+INTERFACE					*{{module}}-interface*
+
+
+=============================================================================
+vim:tw=78:fo=tcq2mM:ts=8:ft=help:norl
