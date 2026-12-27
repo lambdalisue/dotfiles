@@ -23,6 +23,7 @@
     ghq
     gnupg
     grpcurl
+    imagemagick  # snacks.nvim measures and converts images with it
     just
     mise
     # neovim: from Homebrew (nix/darwin/homebrew.nix, nix/home/linuxbrew.nix),

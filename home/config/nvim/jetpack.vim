@@ -51,6 +51,7 @@ function! s:init() abort
         \})
     call jetpack#add('numToStr/Comment.nvim', {'opt': 1})
     call jetpack#add("rcarriga/nvim-notify", {'opt': 1})
+    call jetpack#add('folke/snacks.nvim', {'opt': 1})
     call jetpack#add("lambdalisue/nvim-aibo", {'opt': 1})
   endif
 
@@ -79,6 +80,7 @@ function! s:configure() abort
     silent! packadd nvim-treesitter
     silent! packadd Comment.nvim
     silent! packadd nvim-notify
+    silent! packadd snacks.nvim
     silent! packadd nvim-aibo
   else
     silent! packadd vim-healthcheck
