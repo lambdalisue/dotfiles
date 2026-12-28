@@ -76,6 +76,7 @@
       "neovide-app"
       "obsidian"
       "ollama-app"
+      "omlx"
       # Fully qualified: paneleter lives in lambdalisue/tap, not homebrew/cask.
       "lambdalisue/tap/paneleter"
       # Parallels is intentionally NOT declared here: its cask postflight runs
