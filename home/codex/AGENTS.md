@@ -15,8 +15,15 @@ echo '{"pinned":true,"fields":["id","text"],"limit":1000}' | akasha-cortex inspe
 Everything else known about the user is there too: recall it with the
 `akasha-cortex` skill before answering anything about their machines,
 contracts, people, preferences or ways of working. Record a preference, a
-correction or a changed fact there in the same turn. Finished documents live
-in Akasha Archive (the `akasha-archive` skill).
+correction or a changed fact there in the same turn.
+
+Finished documents live in Akasha Archive (the `akasha-archive` skill). Search
+it too when the user refers to earlier work ("last time", "the previous
+report", "continue"). When an investigation report, design study, proposal,
+plan, daily report or work log is finished, even as a chat answer, save it
+there in the same turn, unasked, and say where. Do not save PR bodies, release
+notes, commit messages, scratch notes, short answers, or anything whose home is
+a repository.
 
 ## Workflow
 
