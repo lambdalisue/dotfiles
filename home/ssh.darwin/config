@@ -13,3 +13,6 @@ IPQoS none
 # To avoid double rand random letter when typing on SSH
 Host *
   SetEnv TERM=xterm-256color
+
+Host *
+  IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
