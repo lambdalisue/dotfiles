@@ -99,17 +99,9 @@
     enableWeakerNetworkIsolation = true;
   };
   hooks = {
-    SessionStart = [
-      {
-        hooks = [
-          {
-            type = "command";
-            command = "~/.claude/hooks/load-pinned-memories.sh";
-            timeout = 10;
-          }
-        ];
-      }
-    ];
+    # Activation merges these settings over the existing settings.json, so an
+    # omitted key keeps its old value there; only an empty list clears it.
+    SessionStart = [ ];
     PreToolUse = [
       {
         matcher = "Write";

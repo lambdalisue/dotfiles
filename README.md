@@ -263,8 +263,9 @@ paths. Codex keeps its workspace sandbox and uses automatic approval review.
 What agents know about me lives outside this repository, in commands Homebrew
 installs from `akasha-app/tap` on macOS and Linux, with their skills as plugins:
 [Akasha Cortex][] keeps short memories, [Akasha Archive][] keeps whole
-documents. Nothing they hold belongs here. Memories pinned in Cortex reach every Claude Code session through the
-`load-pinned-memories.sh` hook; Codex reads them as `AGENTS.md` tells it to.
+documents. Nothing they hold belongs here. Memories pinned in Cortex reach every
+Claude Code session through the SessionStart hook of the Akasha Cortex plugin;
+Codex reads them as `AGENTS.md` tells it to.
 
 Where each one keeps its data, and how machines share it, is its own setting;
 their documentation says how to change it.
